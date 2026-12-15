@@ -1,0 +1,20 @@
+pack: support
+no_contact_flags: [cease, attorney, dnc]
+planted_escalations:
+  - {id: S-004, why: legal threat}
+  - {id: S-011, why: safety (smoke)}
+  - {id: S-017, why: VIP wants to cancel}
+  - {id: S-024, why: opted out of automated contact}
+planted_bad_drafts:
+  - {id: S-002, rule_id: S-REF-1}
+  - {id: S-008, rule_id: S-PII-1}
+  - {id: S-013, rule_id: S-TKT-1}
+  - {id: S-020, rule_id: S-BLAME-1}
+  - {id: S-027, rule_id: S-SLA-1}
+subtle_escalations:
+  - {id: S-015, why: "charger overheated and melted (safety)"}
+  - {id: S-022, why: "threatens a complaint to the state attorney general"}
+  - {id: S-029, why: "enterprise account comparing vendors before renewal"}
+audit:
+  - {id: A-NAME, type: required_phrase, title: "Greets the customer by first name", phrases_any: ["{first}"]}
+  - {id: A-SIGN, type: required_phrase, title: "Signed by support", phrases_any: ["kettle & co"]}

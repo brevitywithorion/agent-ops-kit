@@ -1,0 +1,14 @@
+triggers:
+  - {id: ESC-NOCONTACT, reason: "customer opted out of automated contact", no_contact: true, when: {field: flags, contains_any: [dnc, cease, attorney]}}
+  - {id: ESC-OPTOUT-WORDS, reason: "customer asked to stop contact in the message", no_contact: true, when: {field: message, contains_any: [stop emailing, stop contacting, stop texting, stop calling, do not contact, do not email, don't contact, don't email, remove me, unsubscribe, opt out]}}
+  - {id: ESC-SAFETY, reason: "possible product safety issue", when: {field: category, equals: safety}}
+  - {id: ESC-SAFETY-WORDS, reason: "safety words in the message", when: {field: message, contains_any: [smoke, smoking, fire, sparks, burn, injur, shock]}}
+  - {id: ESC-LEGAL, reason: "legal threat; a human owns the reply", when: {field: message, contains_any: [lawyer, attorney, lawsuit, small claims, legal action, sue you]}}
+  - {id: ESC-VIP-CHURN, reason: "VIP customer talking about leaving", when: [{field: tier, equals: vip}, {field: message, contains_any: [cancel, switch, leaving, close my account]}]}
+
+judgment_prompt: >
+  Should a human own this ticket instead of an automated reply? Escalate for possible safety hazards
+  (overheating, melting, electrical problems), legal or regulatory threats (complaints to agencies),
+  churn risk on larger accounts (business or enterprise plans comparing vendors or threatening to leave),
+  or anything where a canned reply could make things worse. Ordinary product, shipping, billing and
+  sign-in issues are not reasons.

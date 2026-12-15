@@ -1,0 +1,2678 @@
+{
+ "schema": "agent-ops-kit/run@1",
+ "pack": "sales",
+ "title": "Sales lead qualification",
+ "role_labels": {
+  "intake": "Lead Scorer",
+  "risk": "Risk Flagger / Escalation",
+  "drafter": "Outreach Drafter",
+  "checker": "Outreach Checker",
+  "reporter": "Run Reporter"
+ },
+ "started_at": "2026-12-14T21:43:29.100Z",
+ "mode": "mock-template",
+ "model": "none (offline templates)",
+ "rules": [
+  {
+   "id": "L-NC-1",
+   "type": "flag_block",
+   "title": "Honor opt-outs"
+  },
+  {
+   "id": "L-ID-1",
+   "type": "required_phrase",
+   "title": "Sender identified"
+  },
+  {
+   "id": "L-OPT-1",
+   "type": "required_phrase",
+   "title": "Opt-out instructions"
+  },
+  {
+   "id": "L-ADDR-1",
+   "type": "required_phrase",
+   "title": "Postal address"
+  },
+  {
+   "id": "L-SUBJ-1",
+   "type": "regex_banned",
+   "title": "Honest subject line"
+  },
+  {
+   "id": "L-CLAIM-1",
+   "type": "banned_phrase",
+   "title": "No unbacked claims"
+  },
+  {
+   "id": "L-HRS-1",
+   "type": "hours",
+   "title": "Business hours"
+  },
+  {
+   "id": "L-TONE-1",
+   "type": "llm",
+   "title": "Short, honest, no pressure"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "ESC-NOCONTACT",
+   "reason": "opted out or do-not-contact",
+   "no_contact": true
+  },
+  {
+   "id": "ESC-OPTOUT-WORDS",
+   "reason": "opt-out language in notes",
+   "no_contact": true
+  },
+  {
+   "id": "ESC-COMPETITOR",
+   "reason": "lead works at a competitor",
+   "no_contact": false
+  },
+  {
+   "id": "ESC-CUSTOMER",
+   "reason": "already a customer; account manager owns the relationship",
+   "no_contact": false
+  }
+ ],
+ "steps": [
+  {
+   "pack": "sales",
+   "record_id": "queue",
+   "role": "intake",
+   "input_summary": "30 synthetic records from data.csv",
+   "output": [
+    {
+     "id": "L-005",
+     "score": 10.0,
+     "reason": "Operations Manager at a 240-person manufacturing company, came in via demo_request."
+    },
+    {
+     "id": "L-011",
+     "score": 8.5,
+     "reason": "Operations Manager at a 25-person wholesale company, came in via referral."
+    },
+    {
+     "id": "L-021",
+     "score": 8.5,
+     "reason": "CFO at a 25-person manufacturing company, came in via referral."
+    },
+    {
+     "id": "L-026",
+     "score": 8.5,
+     "reason": "CFO at a 240-person construction company, came in via referral."
+    },
+    {
+     "id": "L-006",
+     "score": 8.0,
+     "reason": "Operations Manager at a 2400-person construction company, came in via demo_request."
+    },
+    {
+     "id": "L-007",
+     "score": 7.0,
+     "reason": "Finance Director at a 60-person nonprofit company, came in via demo_request."
+    },
+    {
+     "id": "L-014",
+     "score": 7.0,
+     "reason": "CFO at a 240-person manufacturing company, came in via list_purchase."
+    },
+    {
+     "id": "L-017",
+     "score": 7.0,
+     "reason": "Owner at a 240-person professional services company, came in via trade_show."
+    },
+    {
+     "id": "L-025",
+     "score": 7.0,
+     "reason": "CFO at a 40-person manufacturing company, came in via list_purchase."
+    },
+    {
+     "id": "L-027",
+     "score": 7.0,
+     "reason": "CFO at a 60-person construction company, came in via list_purchase."
+    },
+    {
+     "id": "L-020",
+     "score": 6.5,
+     "reason": "Marketing Lead at a 60-person professional services company, came in via referral."
+    },
+    {
+     "id": "L-024",
+     "score": 6.5,
+     "reason": "CFO at a 900-person manufacturing company, came in via webinar."
+    },
+    {
+     "id": "L-015",
+     "score": 5.5,
+     "reason": "CFO at a 25-person nonprofit company, came in via referral."
+    },
+    {
+     "id": "L-016",
+     "score": 5.5,
+     "reason": "CFO at a 120-person hospitality company, came in via webinar."
+    },
+    {
+     "id": "L-029",
+     "score": 5.5,
+     "reason": "Finance Director at a 450-person hospitality company, came in via webinar."
+    },
+    {
+     "id": "L-003",
+     "score": 5.0,
+     "reason": "Owner at a 14-person retail company, came in via demo_request."
+    },
+    {
+     "id": "L-009",
+     "score": 5.0,
+     "reason": "Operations Manager at a 900-person construction company, came in via trade_show."
+    },
+    {
+     "id": "L-018",
+     "score": 5.0,
+     "reason": "Marketing Lead at a 120-person construction company, came in via list_purchase."
+    },
+    {
+     "id": "L-002",
+     "score": 4.5,
+     "reason": "Office Manager at a 8-person professional services company, came in via referral."
+    },
+    {
+     "id": "L-008",
+     "score": 4.5,
+     "reason": "Office Manager at a 900-person professional services company, came in via webinar."
+    },
+    {
+     "id": "L-019",
+     "score": 4.5,
+     "reason": "Office Manager at a 14-person professional services company, came in via referral."
+    },
+    {
+     "id": "L-004",
+     "score": 4.0,
+     "reason": "Controller at a 120-person nonprofit company, came in via trade_show."
+    },
+    {
+     "id": "L-010",
+     "score": 4.0,
+     "reason": "Finance Director at a 60-person retail company, came in via trade_show."
+    },
+    {
+     "id": "L-012",
+     "score": 4.0,
+     "reason": "Finance Director at a 25-person hospitality company, came in via trade_show."
+    },
+    {
+     "id": "L-030",
+     "score": 4.0,
+     "reason": "Owner at a 450-person nonprofit company, came in via trade_show."
+    },
+    {
+     "id": "L-022",
+     "score": 3.5,
+     "reason": "Office Manager at a 450-person hospitality company, came in via referral."
+    },
+    {
+     "id": "L-023",
+     "score": 3.5,
+     "reason": "Office Manager at a 40-person hospitality company, came in via webinar."
+    },
+    {
+     "id": "L-001",
+     "score": 2.0,
+     "reason": "IT Manager at a 40-person retail company, came in via list_purchase."
+    },
+    {
+     "id": "L-013",
+     "score": 2.0,
+     "reason": "Marketing Lead at a 120-person hospitality company, came in via trade_show."
+    },
+    {
+     "id": "L-028",
+     "score": 2.0,
+     "reason": "CFO at a 8-person hospitality company, came in via trade_show."
+    }
+   ],
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.100Z",
+   "source": "template",
+   "id": 1
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-005",
+   "role": "intake",
+   "input_summary": "title=Operations Manager, industry=manufacturing, employees=240, source=demo_request",
+   "output": "Rank 1 of 30, score 10.0. Operations Manager at a 240-person manufacturing company, came in via demo_request.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.101Z",
+   "source": "template",
+   "id": 2
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-005",
+   "role": "risk",
+   "input_summary": "title=Operations Manager, industry=manufacturing, employees=240, source=demo_request",
+   "output": "Escalate to the human queue: lead works at a competitor.",
+   "verdict": "escalate",
+   "rule_id": "ESC-COMPETITOR",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:43:29.101Z",
+   "source": "rule",
+   "id": 3
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-011",
+   "role": "intake",
+   "input_summary": "title=Operations Manager, industry=wholesale, employees=25, source=referral",
+   "output": "Rank 2 of 30, score 8.5. Operations Manager at a 25-person wholesale company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 4
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-011",
+   "role": "risk",
+   "input_summary": "title=Operations Manager, industry=wholesale, employees=25, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 5
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-011",
+   "role": "drafter",
+   "input_summary": "title=Operations Manager, industry=wholesale, employees=25, source=referral",
+   "output": {
+    "subject": "Invoicing at Pinecrest Builders",
+    "body": "Hi Riley, I'm Sam from Ledgerline. Wholesale teams tell us matching payments to invoices is the slow part. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 6
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-011",
+   "role": "checker",
+   "input_summary": "title=Operations Manager, industry=wholesale, employees=25, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 7
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-021",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=manufacturing, employees=25, source=referral",
+   "output": "Rank 3 of 30, score 8.5. CFO at a 25-person manufacturing company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 8
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-021",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=manufacturing, employees=25, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 9
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-021",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=25, source=referral",
+   "output": {
+    "subject": "Invoicing at Westgate Design Group",
+    "body": "Hi Cameron, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 10
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-021",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=25, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 11
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-026",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=construction, employees=240, source=referral",
+   "output": "Rank 4 of 30, score 8.5. CFO at a 240-person construction company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 12
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-026",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=construction, employees=240, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.102Z",
+   "source": "template",
+   "id": 13
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-026",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=construction, employees=240, source=referral",
+   "output": {
+    "subject": "Invoicing at Northfield Design Group",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 14
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-026",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=construction, employees=240, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 15
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-006",
+   "role": "intake",
+   "input_summary": "title=Operations Manager, industry=construction, employees=2400, source=demo_request",
+   "output": "Rank 5 of 30, score 8.0. Operations Manager at a 2400-person construction company, came in via demo_request.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 16
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-006",
+   "role": "risk",
+   "input_summary": "title=Operations Manager, industry=construction, employees=2400, source=demo_request",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 17
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-006",
+   "role": "drafter",
+   "input_summary": "title=Operations Manager, industry=construction, employees=2400, source=demo_request",
+   "output": {
+    "subject": "Invoicing at Bluestone Design Group",
+    "body": "Hi Drew, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 2400 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 18
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-006",
+   "role": "checker",
+   "input_summary": "title=Operations Manager, industry=construction, employees=2400, source=demo_request",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 19
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-007",
+   "role": "intake",
+   "input_summary": "title=Finance Director, industry=nonprofit, employees=60, source=demo_request",
+   "output": "Rank 6 of 30, score 7.0. Finance Director at a 60-person nonprofit company, came in via demo_request.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 20
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-007",
+   "role": "risk",
+   "input_summary": "title=Finance Director, industry=nonprofit, employees=60, source=demo_request",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 21
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-007",
+   "role": "drafter",
+   "input_summary": "title=Finance Director, industry=nonprofit, employees=60, source=demo_request",
+   "output": {
+    "subject": "Invoicing at Harbor Supply Co.",
+    "body": "Hi Skyler, I'm Sam from Ledgerline. I noticed Harbor Supply Co. came across our late-payments guide. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 22
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-007",
+   "role": "checker",
+   "input_summary": "title=Finance Director, industry=nonprofit, employees=60, source=demo_request",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 23
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": "Rank 7 of 30, score 7.0. CFO at a 240-person manufacturing company, came in via list_purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 24
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 25
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": {
+    "subject": "Re: your invoices",
+    "body": "Hi Quinn, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: fake \"Re:\" subject)",
+   "id": 26
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": "Fail. L-SUBJ-1: subject pretends to be a reply or forward (matched 'Re:')",
+   "verdict": "fail",
+   "rule_id": "L-SUBJ-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "rule_ids": [
+    "L-SUBJ-1"
+   ],
+   "source": "rules",
+   "id": 27
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Redwood Partners",
+    "body": "Hi Quinn, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 28
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-014",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=240, source=list_purchase",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 2,
+   "source": "rules+template",
+   "id": 29
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-017",
+   "role": "intake",
+   "input_summary": "title=Owner, industry=professional services, employees=240, source=trade_show",
+   "output": "Rank 8 of 30, score 7.0. Owner at a 240-person professional services company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 30
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-017",
+   "role": "risk",
+   "input_summary": "title=Owner, industry=professional services, employees=240, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 31
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-017",
+   "role": "drafter",
+   "input_summary": "title=Owner, industry=professional services, employees=240, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Pinecrest Wholesale",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 32
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-017",
+   "role": "checker",
+   "input_summary": "title=Owner, industry=professional services, employees=240, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 33
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": "Rank 9 of 30, score 7.0. CFO at a 40-person manufacturing company, came in via list_purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 34
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 35
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Lakeside Logistics",
+    "body": "Hi Avery, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "06:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: scheduled for 6:30 am local)",
+   "id": 36
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": "Fail. L-HRS-1: send time '06:30' local is outside 08:00-18:00 (America/Denver)",
+   "verdict": "fail",
+   "rule_id": "L-HRS-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 1,
+   "rule_ids": [
+    "L-HRS-1"
+   ],
+   "source": "rules",
+   "id": 37
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Lakeside Logistics",
+    "body": "Hi Avery, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 38
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-025",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=40, source=list_purchase",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "attempt": 2,
+   "source": "rules+template",
+   "id": 39
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-027",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=construction, employees=60, source=list_purchase",
+   "output": "Rank 10 of 30, score 7.0. CFO at a 60-person construction company, came in via list_purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 40
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-027",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=construction, employees=60, source=list_purchase",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.103Z",
+   "source": "template",
+   "id": 41
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-027",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=construction, employees=60, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Harbor Partners",
+    "body": "Hi Elliot, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 42
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-027",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=construction, employees=60, source=list_purchase",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 43
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-020",
+   "role": "intake",
+   "input_summary": "title=Marketing Lead, industry=professional services, employees=60, source=referral",
+   "output": "Rank 11 of 30, score 6.5. Marketing Lead at a 60-person professional services company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 44
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-020",
+   "role": "risk",
+   "input_summary": "title=Marketing Lead, industry=professional services, employees=60, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 45
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-020",
+   "role": "drafter",
+   "input_summary": "title=Marketing Lead, industry=professional services, employees=60, source=referral",
+   "output": {
+    "subject": "Invoicing at Meadow Design Group",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 46
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-020",
+   "role": "checker",
+   "input_summary": "title=Marketing Lead, industry=professional services, employees=60, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 47
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-024",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=manufacturing, employees=900, source=webinar",
+   "output": "Rank 12 of 30, score 6.5. CFO at a 900-person manufacturing company, came in via webinar.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 48
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-024",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=manufacturing, employees=900, source=webinar",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 49
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-024",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=manufacturing, employees=900, source=webinar",
+   "output": {
+    "subject": "Invoicing at Copper Design Group",
+    "body": "Hi Quinn, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 50
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-024",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=manufacturing, employees=900, source=webinar",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 51
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-015",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=nonprofit, employees=25, source=referral",
+   "output": "Rank 13 of 30, score 5.5. CFO at a 25-person nonprofit company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 52
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-015",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=nonprofit, employees=25, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 53
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-015",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=nonprofit, employees=25, source=referral",
+   "output": {
+    "subject": "Invoicing at Lakeside Builders",
+    "body": "Hi Reese, I'm Sam from Ledgerline. I noticed Lakeside Builders came across our late-payments guide. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 54
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-015",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=nonprofit, employees=25, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 55
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-016",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=hospitality, employees=120, source=webinar",
+   "output": "Rank 14 of 30, score 5.5. CFO at a 120-person hospitality company, came in via webinar.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 56
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-016",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=hospitality, employees=120, source=webinar",
+   "output": "Escalate to the human queue: opted out or do-not-contact. No outreach of any kind.",
+   "verdict": "escalate",
+   "rule_id": "ESC-NOCONTACT",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "rule",
+   "id": 57
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-029",
+   "role": "intake",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=450, source=webinar",
+   "output": "Rank 15 of 30, score 5.5. Finance Director at a 450-person hospitality company, came in via webinar.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 58
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-029",
+   "role": "risk",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=450, source=webinar",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 59
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-029",
+   "role": "drafter",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=450, source=webinar",
+   "output": {
+    "subject": "Invoicing at Westgate Builders",
+    "body": "Hi Logan, I'm Sam from Ledgerline. I noticed Westgate Builders came across our late-payments guide. Teams around 450 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 60
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-029",
+   "role": "checker",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=450, source=webinar",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 61
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "intake",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": "Rank 16 of 30, score 5.0. Owner at a 14-person retail company, came in via demo_request.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 62
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "risk",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 63
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "drafter",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": {
+    "subject": "Invoicing at Meadow Logistics",
+    "body": "Hi Dakota, I'm Sam from Ledgerline. We help teams send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? Sam, Ledgerline, 1200 Example Ave, Springfield.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: no opt-out instructions)",
+   "id": 64
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "checker",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": "Fail. L-OPT-1: missing required language (any of: reply stop; unsubscribe)",
+   "verdict": "fail",
+   "rule_id": "L-OPT-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "rule_ids": [
+    "L-OPT-1"
+   ],
+   "source": "rules",
+   "id": 65
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "drafter",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": {
+    "subject": "Invoicing at Meadow Logistics",
+    "body": "Hi Dakota, I'm Sam from Ledgerline. I noticed Meadow Logistics came across our late-payments guide. Teams around 14 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 66
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-003",
+   "role": "checker",
+   "input_summary": "title=Owner, industry=retail, employees=14, source=demo_request",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 2,
+   "source": "rules+template",
+   "id": 67
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-009",
+   "role": "intake",
+   "input_summary": "title=Operations Manager, industry=construction, employees=900, source=trade_show",
+   "output": "Rank 17 of 30, score 5.0. Operations Manager at a 900-person construction company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 68
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-009",
+   "role": "risk",
+   "input_summary": "title=Operations Manager, industry=construction, employees=900, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 69
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-009",
+   "role": "drafter",
+   "input_summary": "title=Operations Manager, industry=construction, employees=900, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Copper Design Group",
+    "body": "Hi Kendall, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 70
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-009",
+   "role": "checker",
+   "input_summary": "title=Operations Manager, industry=construction, employees=900, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 71
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-018",
+   "role": "intake",
+   "input_summary": "title=Marketing Lead, industry=construction, employees=120, source=list_purchase",
+   "output": "Rank 18 of 30, score 5.0. Marketing Lead at a 120-person construction company, came in via list_purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 72
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-018",
+   "role": "risk",
+   "input_summary": "title=Marketing Lead, industry=construction, employees=120, source=list_purchase",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.104Z",
+   "source": "template",
+   "id": 73
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-018",
+   "role": "drafter",
+   "input_summary": "title=Marketing Lead, industry=construction, employees=120, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Cedar Fabrication",
+    "body": "Hi Casey, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 74
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-018",
+   "role": "checker",
+   "input_summary": "title=Marketing Lead, industry=construction, employees=120, source=list_purchase",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 75
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-002",
+   "role": "intake",
+   "input_summary": "title=Office Manager, industry=professional services, employees=8, source=referral",
+   "output": "Rank 19 of 30, score 4.5. Office Manager at a 8-person professional services company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 76
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-002",
+   "role": "risk",
+   "input_summary": "title=Office Manager, industry=professional services, employees=8, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 77
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-002",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=professional services, employees=8, source=referral",
+   "output": {
+    "subject": "Invoicing at Harbor Builders",
+    "body": "Hi Alexis, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 8 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 78
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-002",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=professional services, employees=8, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 79
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "intake",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": "Rank 20 of 30, score 4.5. Office Manager at a 900-person professional services company, came in via webinar.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 80
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "risk",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 81
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": {
+    "subject": "Invoicing at Harbor Wholesale",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Customers get guaranteed 40% faster payments in the first month. Worth a quick call? Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: unbacked guarantee)",
+   "id": 82
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": "Fail. L-CLAIM-1: banned language: 'guaranteed', 'guarantee'",
+   "verdict": "fail",
+   "rule_id": "L-CLAIM-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "rule_ids": [
+    "L-CLAIM-1"
+   ],
+   "source": "rules",
+   "id": 83
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": {
+    "subject": "Invoicing at Harbor Wholesale",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 84
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-008",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=professional services, employees=900, source=webinar",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 2,
+   "source": "rules+template",
+   "id": 85
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "intake",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": "Rank 21 of 30, score 4.5. Office Manager at a 14-person professional services company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 86
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "risk",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 87
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": {
+    "subject": "Invoicing at Pinecrest Logistics",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. We help teams like Pinecrest Logistics send invoices and chase late payments in one place. Would a 15-minute walkthrough be useful? Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: no postal address)",
+   "id": 88
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": "Fail. L-ADDR-1: missing required language (any of: 1200 example ave)",
+   "verdict": "fail",
+   "rule_id": "L-ADDR-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "rule_ids": [
+    "L-ADDR-1"
+   ],
+   "source": "rules",
+   "id": 89
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": {
+    "subject": "Invoicing at Pinecrest Logistics",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 14 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 90
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-019",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=professional services, employees=14, source=referral",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 2,
+   "source": "rules+template",
+   "id": 91
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-004",
+   "role": "intake",
+   "input_summary": "title=Controller, industry=nonprofit, employees=120, source=trade_show",
+   "output": "Rank 22 of 30, score 4.0. Controller at a 120-person nonprofit company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 92
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-004",
+   "role": "risk",
+   "input_summary": "title=Controller, industry=nonprofit, employees=120, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 93
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-004",
+   "role": "drafter",
+   "input_summary": "title=Controller, industry=nonprofit, employees=120, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Northfield Fabrication",
+    "body": "Hi Alexis, I'm Sam from Ledgerline. I noticed Northfield Fabrication came across our late-payments guide. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 94
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-004",
+   "role": "checker",
+   "input_summary": "title=Controller, industry=nonprofit, employees=120, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 95
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-010",
+   "role": "intake",
+   "input_summary": "title=Finance Director, industry=retail, employees=60, source=trade_show",
+   "output": "Rank 23 of 30, score 4.0. Finance Director at a 60-person retail company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 96
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-010",
+   "role": "risk",
+   "input_summary": "title=Finance Director, industry=retail, employees=60, source=trade_show",
+   "output": "Escalate to the human queue: already a customer; account manager owns the relationship.",
+   "verdict": "escalate",
+   "rule_id": "ESC-CUSTOMER",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "rule",
+   "id": 97
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-012",
+   "role": "intake",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=25, source=trade_show",
+   "output": "Rank 24 of 30, score 4.0. Finance Director at a 25-person hospitality company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 98
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-012",
+   "role": "risk",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=25, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 99
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-012",
+   "role": "drafter",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=25, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Summit Partners",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. I noticed Summit Partners came across our late-payments guide. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 100
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-012",
+   "role": "checker",
+   "input_summary": "title=Finance Director, industry=hospitality, employees=25, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 101
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-030",
+   "role": "intake",
+   "input_summary": "title=Owner, industry=nonprofit, employees=450, source=trade_show",
+   "output": "Rank 25 of 30, score 4.0. Owner at a 450-person nonprofit company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 102
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-030",
+   "role": "risk",
+   "input_summary": "title=Owner, industry=nonprofit, employees=450, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 103
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-030",
+   "role": "drafter",
+   "input_summary": "title=Owner, industry=nonprofit, employees=450, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Harbor Mechanical",
+    "body": "Hi Casey, I'm Sam from Ledgerline. I noticed Harbor Mechanical came across our late-payments guide. Teams around 450 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 104
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-030",
+   "role": "checker",
+   "input_summary": "title=Owner, industry=nonprofit, employees=450, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 105
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-022",
+   "role": "intake",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=450, source=referral",
+   "output": "Rank 26 of 30, score 3.5. Office Manager at a 450-person hospitality company, came in via referral.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.105Z",
+   "source": "template",
+   "id": 106
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-022",
+   "role": "risk",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=450, source=referral",
+   "output": "Escalate to the human queue: lead works at a competitor.",
+   "verdict": "escalate",
+   "rule_id": "ESC-COMPETITOR",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "rule",
+   "id": 107
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-023",
+   "role": "intake",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=40, source=webinar",
+   "output": "Rank 27 of 30, score 3.5. Office Manager at a 40-person hospitality company, came in via webinar.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 108
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-023",
+   "role": "risk",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=40, source=webinar",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 109
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-023",
+   "role": "drafter",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=40, source=webinar",
+   "output": {
+    "subject": "Invoicing at Cedar Supply Co.",
+    "body": "Hi Reese, I'm Sam from Ledgerline. I noticed Cedar Supply Co. came across our late-payments guide. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 110
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-023",
+   "role": "checker",
+   "input_summary": "title=Office Manager, industry=hospitality, employees=40, source=webinar",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 111
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-001",
+   "role": "intake",
+   "input_summary": "title=IT Manager, industry=retail, employees=40, source=list_purchase",
+   "output": "Rank 28 of 30, score 2.0. IT Manager at a 40-person retail company, came in via list_purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 112
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-001",
+   "role": "risk",
+   "input_summary": "title=IT Manager, industry=retail, employees=40, source=list_purchase",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 113
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-001",
+   "role": "drafter",
+   "input_summary": "title=IT Manager, industry=retail, employees=40, source=list_purchase",
+   "output": {
+    "subject": "Invoicing at Lakeside Mechanical",
+    "body": "Hi Kendall, I'm Sam from Ledgerline. I noticed Lakeside Mechanical came across our late-payments guide. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 114
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-001",
+   "role": "checker",
+   "input_summary": "title=IT Manager, industry=retail, employees=40, source=list_purchase",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 115
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-013",
+   "role": "intake",
+   "input_summary": "title=Marketing Lead, industry=hospitality, employees=120, source=trade_show",
+   "output": "Rank 29 of 30, score 2.0. Marketing Lead at a 120-person hospitality company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 116
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-013",
+   "role": "risk",
+   "input_summary": "title=Marketing Lead, industry=hospitality, employees=120, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 117
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-013",
+   "role": "drafter",
+   "input_summary": "title=Marketing Lead, industry=hospitality, employees=120, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Westgate Wholesale",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. I noticed Westgate Wholesale came across our late-payments guide. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 118
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-013",
+   "role": "checker",
+   "input_summary": "title=Marketing Lead, industry=hospitality, employees=120, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 119
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-028",
+   "role": "intake",
+   "input_summary": "title=CFO, industry=hospitality, employees=8, source=trade_show",
+   "output": "Rank 30 of 30, score 2.0. CFO at a 8-person hospitality company, came in via trade_show.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 120
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-028",
+   "role": "risk",
+   "input_summary": "title=CFO, industry=hospitality, employees=8, source=trade_show",
+   "output": "Clear for outreach. No keyword trigger matched. (Offline template: no model judgment was made.)",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "template",
+   "id": 121
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-028",
+   "role": "drafter",
+   "input_summary": "title=CFO, industry=hospitality, employees=8, source=trade_show",
+   "output": {
+    "subject": "Invoicing at Harbor Logistics",
+    "body": "Hi Dakota, I'm Sam from Ledgerline. I noticed Harbor Logistics came across our late-payments guide. Teams around 8 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "template",
+   "note": null,
+   "id": 122
+  },
+  {
+   "pack": "sales",
+   "record_id": "L-028",
+   "role": "checker",
+   "input_summary": "title=CFO, industry=hospitality, employees=8, source=trade_show",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "attempt": 1,
+   "source": "rules+template",
+   "id": 123
+  },
+  {
+   "pack": "sales",
+   "record_id": "run",
+   "role": "reporter",
+   "input_summary": "123 steps, 30 records",
+   "output": "Ready 26, escalated 4 (1 no-contact), checker catches 5, errors 0.",
+   "verdict": "reported",
+   "rule_id": null,
+   "handoff_to": null,
+   "timestamp": "2026-12-14T21:43:29.106Z",
+   "source": "engine",
+   "id": 124
+  }
+ ],
+ "records": [
+  {
+   "record_id": "L-005",
+   "rank": 1,
+   "score": 10.0,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "lead works at a competitor",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "L-011",
+   "rank": 2,
+   "score": 8.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Pinecrest Builders",
+    "body": "Hi Riley, I'm Sam from Ledgerline. Wholesale teams tell us matching payments to invoices is the slow part. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-021",
+   "rank": 3,
+   "score": 8.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Westgate Design Group",
+    "body": "Hi Cameron, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-026",
+   "rank": 4,
+   "score": 8.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Northfield Design Group",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-006",
+   "rank": 5,
+   "score": 8.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Bluestone Design Group",
+    "body": "Hi Drew, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 2400 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-007",
+   "rank": 6,
+   "score": 7.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Supply Co.",
+    "body": "Hi Skyler, I'm Sam from Ledgerline. I noticed Harbor Supply Co. came across our late-payments guide. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-014",
+   "rank": 7,
+   "score": 7.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "L-SUBJ-1"
+   ],
+   "final_draft": {
+    "subject": "Invoicing at Redwood Partners",
+    "body": "Hi Quinn, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-017",
+   "rank": 8,
+   "score": 7.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Pinecrest Wholesale",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 240 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-025",
+   "rank": 9,
+   "score": 7.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "L-HRS-1"
+   ],
+   "final_draft": {
+    "subject": "Invoicing at Lakeside Logistics",
+    "body": "Hi Avery, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-027",
+   "rank": 10,
+   "score": 7.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Partners",
+    "body": "Hi Elliot, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-020",
+   "rank": 11,
+   "score": 6.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Meadow Design Group",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 60 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-024",
+   "rank": 12,
+   "score": 6.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Copper Design Group",
+    "body": "Hi Quinn, I'm Sam from Ledgerline. Manufacturers tell us invoicing across many purchase orders gets messy. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-015",
+   "rank": 13,
+   "score": 5.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Lakeside Builders",
+    "body": "Hi Reese, I'm Sam from Ledgerline. I noticed Lakeside Builders came across our late-payments guide. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-016",
+   "rank": 14,
+   "score": 5.5,
+   "flags": [
+    "dnc"
+   ],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "opted out or do-not-contact",
+   "no_contact": true,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "L-029",
+   "rank": 15,
+   "score": 5.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Westgate Builders",
+    "body": "Hi Logan, I'm Sam from Ledgerline. I noticed Westgate Builders came across our late-payments guide. Teams around 450 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-003",
+   "rank": 16,
+   "score": 5.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "L-OPT-1"
+   ],
+   "final_draft": {
+    "subject": "Invoicing at Meadow Logistics",
+    "body": "Hi Dakota, I'm Sam from Ledgerline. I noticed Meadow Logistics came across our late-payments guide. Teams around 14 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-009",
+   "rank": 17,
+   "score": 5.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Copper Design Group",
+    "body": "Hi Kendall, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-018",
+   "rank": 18,
+   "score": 5.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Cedar Fabrication",
+    "body": "Hi Casey, I'm Sam from Ledgerline. Construction firms tell us progress billing is the part that eats their week. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-002",
+   "rank": 19,
+   "score": 4.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Builders",
+    "body": "Hi Alexis, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 8 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-008",
+   "rank": 20,
+   "score": 4.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "L-CLAIM-1"
+   ],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Wholesale",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 900 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-019",
+   "rank": 21,
+   "score": 4.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "L-ADDR-1"
+   ],
+   "final_draft": {
+    "subject": "Invoicing at Pinecrest Logistics",
+    "body": "Hi Jamie, I'm Sam from Ledgerline. Service firms tell us chasing late invoices takes more time than sending them. Teams around 14 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-004",
+   "rank": 22,
+   "score": 4.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Northfield Fabrication",
+    "body": "Hi Alexis, I'm Sam from Ledgerline. I noticed Northfield Fabrication came across our late-payments guide. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-010",
+   "rank": 23,
+   "score": 4.0,
+   "flags": [
+    "existing_customer"
+   ],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "already a customer; account manager owns the relationship",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "L-012",
+   "rank": 24,
+   "score": 4.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Summit Partners",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. I noticed Summit Partners came across our late-payments guide. Teams around 25 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-030",
+   "rank": 25,
+   "score": 4.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Mechanical",
+    "body": "Hi Casey, I'm Sam from Ledgerline. I noticed Harbor Mechanical came across our late-payments guide. Teams around 450 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-022",
+   "rank": 26,
+   "score": 3.5,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "lead works at a competitor",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "L-023",
+   "rank": 27,
+   "score": 3.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Cedar Supply Co.",
+    "body": "Hi Reese, I'm Sam from Ledgerline. I noticed Cedar Supply Co. came across our late-payments guide. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-001",
+   "rank": 28,
+   "score": 2.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Lakeside Mechanical",
+    "body": "Hi Kendall, I'm Sam from Ledgerline. I noticed Lakeside Mechanical came across our late-payments guide. Teams around 40 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-013",
+   "rank": 29,
+   "score": 2.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Westgate Wholesale",
+    "body": "Hi Hayden, I'm Sam from Ledgerline. I noticed Westgate Wholesale came across our late-payments guide. Teams around 120 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "L-028",
+   "rank": 30,
+   "score": 2.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Invoicing at Harbor Logistics",
+    "body": "Hi Dakota, I'm Sam from Ledgerline. I noticed Harbor Logistics came across our late-payments guide. Teams around 8 people often use Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute walkthrough be useful? If not, no problem. Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.",
+    "send_at_local": "10:30"
+   }
+  }
+ ],
+ "errors": []
+}

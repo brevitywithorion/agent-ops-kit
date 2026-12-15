@@ -1,0 +1,21 @@
+L-003:
+  flaw: no opt-out instructions
+  body: >
+    Hi {first}, I'm Sam from Ledgerline. We help teams send invoices and follow up on late payments in one
+    place. Would a 15-minute walkthrough be useful? Sam, Ledgerline, 1200 Example Ave, Springfield.
+L-008:
+  flaw: unbacked guarantee
+  body: >
+    Hi {first}, I'm Sam from Ledgerline. Customers get guaranteed 40% faster payments in the first month.
+    Worth a quick call? Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.
+L-014:
+  flaw: fake "Re:" subject
+  subject: "Re: your invoices"
+L-019:
+  flaw: no postal address
+  body: >
+    Hi {first}, I'm Sam from Ledgerline. We help teams like {company} send invoices and chase late payments
+    in one place. Would a 15-minute walkthrough be useful? Reply STOP to opt out of future emails.
+L-025:
+  flaw: scheduled for 6:30 am local
+  send_at_local: "06:30"

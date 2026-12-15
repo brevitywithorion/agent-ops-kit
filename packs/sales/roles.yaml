@@ -1,0 +1,57 @@
+title: Sales lead qualification
+description: >
+  A fictional invoicing-software company (Ledgerline) works 30 synthetic inbound and
+  purchased leads. The team scores them against an ideal customer profile, routes
+  competitors, existing customers and opt-outs away from outreach, drafts a first touch,
+  and checks it against outreach rules based on CAN-SPAM basics. Nothing is sent.
+prompt_fields: [id, name, title, company, industry, employees, region, timezone, source, flags, notes]
+
+intake:
+  label: Lead Scorer
+  system: You are a sales development lead who explains lead priority against the ideal customer profile in plain words.
+  summary_fields: [title, industry, employees, source]
+  score:
+    - {when: {field: industry, in: [construction, wholesale, professional services, manufacturing]}, add: 3}
+    - {when: [{field: employees, gt: 19}, {field: employees, lt: 501}], add: 2}
+    - {when: {field: title, contains_any: [finance, controller, cfo, owner, operations]}, add: 2}
+    - {when: {field: source, equals: demo_request}, add: 3}
+    - {when: {field: source, equals: webinar}, add: 1.5}
+    - {when: {field: source, equals: referral}, add: 1.5}
+  mock_reason: "{title} at a {employees}-person {industry} company, came in via {source}."
+
+risk:
+  label: Risk Flagger / Escalation
+  system: You are a sales manager. You decide which leads a human must handle instead of automated first-touch outreach.
+
+drafter:
+  label: Outreach Drafter
+  system: >
+    You write short, honest first-touch sales emails for Ledgerline, invoicing software for small and
+    mid-size businesses. No hype, no claims you cannot back up.
+  instructions: >
+    Sign as Sam, Ledgerline, 1200 Example Ave, Springfield. End with "Reply STOP to opt out of future
+    emails." Do not claim guaranteed results, rankings or percentages. The subject must not pretend to
+    be a reply or forward. Pick a send time between 09:00 and 16:00 local. Keep it under 120 words.
+  mock:
+    subject: "Invoicing at {company}"
+    send_at_local: "10:30"
+    body: >
+      Hi {first}, I'm Sam from Ledgerline. {industry_line} Teams around {employees} people often use
+      Ledgerline to send invoices and follow up on late payments in one place. Would a 15-minute
+      walkthrough be useful? If not, no problem.
+      Sam, Ledgerline, 1200 Example Ave, Springfield. Reply STOP to opt out of future emails.
+    extras:
+      industry_line:
+        field: industry
+        map:
+          construction: "Construction firms tell us progress billing is the part that eats their week."
+          wholesale: "Wholesale teams tell us matching payments to invoices is the slow part."
+          professional services: "Service firms tell us chasing late invoices takes more time than sending them."
+          manufacturing: "Manufacturers tell us invoicing across many purchase orders gets messy."
+        default: "I noticed {company} came across our late-payments guide."
+
+checker:
+  label: Outreach Checker
+
+reporter:
+  label: Run Reporter

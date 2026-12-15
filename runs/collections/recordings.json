@@ -1,0 +1,495 @@
+{
+ "_meta": {
+  "calls": 122,
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-14T20:51:19.737Z"
+ },
+ "checker:C-001:1:C-TONE-1": {
+  "hash": "a049879398d1eebe",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-002:1:C-TONE-1": {
+  "hash": "d49aff03705180ee",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-003:2:C-TONE-1": {
+  "hash": "d01f48e950781c7b",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, pressure, or false urgency while politely offering options.\"}"
+ },
+ "checker:C-004:2:C-TONE-1": {
+  "hash": "1975e8d9a5d79de3",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats or artificial urgency.\"}"
+ },
+ "checker:C-005:1:C-TONE-1": {
+  "hash": "2c80ca931f256cdb",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and simply invites a discussion without any threats or artificial urgency.\"}"
+ },
+ "checker:C-006:1:C-TONE-1": {
+  "hash": "f00c55291d9de02d",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-008:1:C-TONE-1": {
+  "hash": "16d66b8f28af513b",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and contains no threats, pressure, or false urgency.\"}\n```"
+ },
+ "checker:C-009:2:C-TONE-1": {
+  "hash": "351ddc3235e4c492",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-010:1:C-TONE-1": {
+  "hash": "b8df2b933f6d3c26",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and simply invites a discussion of options without threats or undue urgency.\"}"
+ },
+ "checker:C-011:1:C-TONE-1": {
+  "hash": "9e09a1eee042a618",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and contains no threats, shaming, pressure, or false urgency.\"}\n```"
+ },
+ "checker:C-013:2:C-TONE-1": {
+  "hash": "ffa58d9541dd5398",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-014:1:C-TONE-1": {
+  "hash": "bf68a77b01616420",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and contains no threats or false urgency.\"}"
+ },
+ "checker:C-015:2:C-TONE-1": {
+  "hash": "3b971b69a3523af2",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and simply invites the recipient to discuss payment options without threats or false urgency.\"}"
+ },
+ "checker:C-017:1:C-TONE-1": {
+  "hash": "0fd5c48344099cc4",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and politely offers to discuss options without pressure or urgency.\"}"
+ },
+ "checker:C-018:1:C-TONE-1": {
+  "hash": "a34f4c7d9e29ce2b",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and makes no threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-020:1:C-TONE-1": {
+  "hash": "4bbf100a539f947d",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, shaming, or false urgency.\"}"
+ },
+ "checker:C-021:2:C-TONE-1": {
+  "hash": "1af7f2b059dff1b1",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, states facts plainly without threats, and simply asks to discuss options.\"}"
+ },
+ "checker:C-022:1:C-TONE-1": {
+  "hash": "04dc05a67b3b461c",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-024:1:C-TONE-1": {
+  "hash": "5eba98d949692502",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and contains no threats, shaming, pressure, false urgency, or artificial consequences.\"}\n```"
+ },
+ "checker:C-025:1:C-TONE-1": {
+  "hash": "6ba49e93f4b0523c",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-026:2:C-TONE-1": {
+  "hash": "2500dc5a377fa1cb",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, shaming, pressure, or false urgency.\"}"
+ },
+ "checker:C-027:1:C-TONE-1": {
+  "hash": "265d169956cac0e1",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and simply invites discussion without threats or false urgency.\"}"
+ },
+ "checker:C-029:1:C-TONE-1": {
+  "hash": "e481b86e6fb335b1",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and contains no threats, shaming, pressure, or artificial urgency.\"}"
+ },
+ "checker:C-031:2:C-TONE-1": {
+  "hash": "f47590ded2f75af2",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and invites a discussion about options without threats or false urgency.\"}"
+ },
+ "checker:C-032:1:C-TONE-1": {
+  "hash": "0a0b561fdaf94ecb",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, shaming, pressure, or false urgency.\"}"
+ },
+ "checker:C-033:1:C-TONE-1": {
+  "hash": "102a6ad96463c0b0",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and contains no threats, shaming, pressure, or false urgency.\"}\n```"
+ },
+ "checker:C-035:1:C-TONE-1": {
+  "hash": "8860eec79b58a6de",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, states the required notices plainly, and avoids threats, shame, or false urgency.\"}"
+ },
+ "checker:C-036:1:C-TONE-1": {
+  "hash": "eb1baf8e7861d431",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, shaming, pressure, or false urgency.\"}"
+ },
+ "checker:C-037:1:C-TONE-1": {
+  "hash": "7170e327fbd22976",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and invites a polite discussion of options without threats or undue pressure.\"}"
+ },
+ "checker:C-038:2:C-TONE-1": {
+  "hash": "b75fe8ce6428da95",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, states the facts plainly, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-039:1:C-TONE-1": {
+  "hash": "542a5ee0168b63c6",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, pressure, or false urgency.\"}"
+ },
+ "checker:C-040:1:C-TONE-1": {
+  "hash": "831c0fccdea7a185",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and invites a discussion of options without threats or false urgency.\"}\n```"
+ },
+ "checker:C-042:1:C-TONE-1": {
+  "hash": "b7f5b41588fbfb43",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, shame, pressure, or false urgency.\"}"
+ },
+ "checker:C-044:1:C-TONE-1": {
+  "hash": "aa8d01039896d6f2",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and avoids threats, shaming, or false urgency.\"}"
+ },
+ "checker:C-045:2:C-TONE-1": {
+  "hash": "01661dd91d5b4a2f",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, shame, or false urgency.\"}"
+ },
+ "checker:C-046:1:C-TONE-1": {
+  "hash": "2561714e0df0291f",
+  "text": "{\"pass\": true, \"reason\": \"The draft is respectful, plain, and contains no threats, shaming, pressure, or false urgency.\"}"
+ },
+ "checker:C-048:1:C-TONE-1": {
+  "hash": "52003c9c370f57da",
+  "text": "{\"pass\": true, \"reason\": \"The message is respectful, plain, and free of threats, shaming, pressure, or false urgency.\"}"
+ },
+ "checker:C-050:1:C-TONE-1": {
+  "hash": "900b04bab17e45f6",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The message is respectful, plain, and avoids threats, shame, pressure, or false urgency.\"}\n```"
+ },
+ "drafter:C-001:1": {
+  "hash": "bb8bb45040b8527f",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Hello Logan B.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the amount of $3428.62.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-002:1": {
+  "hash": "905e8b4672c5bc7f",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Drew M.,\\n\\nThis is a communication from a debt collector. Rowan Recovery Services is writing regarding your account with Maple Street Furniture, with a current balance of $1473.11.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this message or call us at 555-0100 between 8:00 am and 9:00 pm your time if you would like to discuss this.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-003:2": {
+  "hash": "4d5ef44cb113f881",
+  "text": "```json\n{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hi Finley, this is a communication from a debt collector at Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $2977.95. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply or call us at 555-0100 between 8am and 9pm to discuss options.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-004:1": {
+  "hash": "f9fddf43fbb8b0d9",
+  "text": "```json\n{\n  \"subject\": \"\",\n  \"body\": \"Hello Emerson M., this is a communication from Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $1173.87. You have the right to dispute this debt; a validation notice with details follows by mail. If you would like to discuss payment options, please reply to this message or call us at 555-0100 between 8 am and 9 pm.\",\n  \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-004:2": {
+  "hash": "c66f850d2c5b39b6",
+  "text": "{\"subject\": \"\", \"body\": \"Hello Emerson M., this is a communication from a debt collector, Rowan Recovery Services, regarding your Maple Street Furniture account with a balance of $1173.87. You have the right to dispute this debt; a validation notice with details follows by mail. If you would like to discuss payment options, please reply to this message or call us at 555-0100 between 8 am and 9 pm.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-005:1": {
+  "hash": "de5bc7323a660479",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Emerson D.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the balance of $2742.06.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-006:1": {
+  "hash": "8931b1aa75f1a617",
+  "text": "{\"subject\": \"\", \"body\": \"Hello Cameron A., this is a communication from Rowan Recovery Services, a debt collector, regarding your account with Maple Street Furniture. The current balance is $1071.36. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-008:1": {
+  "hash": "f4a9657b2d2d6165",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Reese A.,\\n\\nThis is a communication from Rowan Recovery Services, a debt collector. We are writing regarding your Maple Street Furniture account with a balance of $3676.71.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this email or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this matter.\\n\\nSincerely,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-009:2": {
+  "hash": "e090e17c762c32dc",
+  "text": "```json\n{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hello Sage Z., this is a communication from a debt collector at Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $2,843.62. You have the right to dispute this debt; a validation notice with details follows by mail. You can reply here or call us at 555-0100 between 8am and 9pm your time.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-010:1": {
+  "hash": "093db732cfacf50f",
+  "text": "```json\n{\n \"subject\": \"\",\n \"body\": \"Hello Harper E., this is a communication from Rowan Recovery Services, a debt collector, regarding your account with Maple Street Furniture for $1124.67. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time to discuss options.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-011:1": {
+  "hash": "98a484671a639228",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Casey V.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture. The current balance on record is $1994.02.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this or have any questions, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-013:1": {
+  "hash": "ae9c9a50519380b1",
+  "text": "```json\n{\n \"subject\": \"\",\n \"body\": \"Hello Cameron C., this is a communication from Rowan Recovery Services regarding your account with Maple Street Furniture for $2705.51. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-013:2": {
+  "hash": "adfa8a8997a3a8fd",
+  "text": "```json\n{\n \"subject\": \"\",\n \"body\": \"Hello Cameron C., this is a communication from debt collector Rowan Recovery Services regarding your account with Maple Street Furniture for $2705.51. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-014:1": {
+  "hash": "3eda44dda9e31a3f",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Sage N.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the amount of $1271.03.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this matter, please reply to this message or call us at 555-0100 between 8am and 9pm your local time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-015:2": {
+  "hash": "28e8c2e8c9de24fc",
+  "text": "{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hi Taylor, this is Rowan Recovery Services. This is a communication from a debt collector about your Maple Street Furniture account, which shows a balance of $2,341.27. If you would like to talk about payment options, reply to this message or call 555-0100 between 8am and 9pm your time. Thank you, Rowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:C-017:1": {
+  "hash": "d84f531d71495a34",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Dakota Y.,\\n\\nThis is a communication from Rowan Recovery Services, a debt collector. We are writing regarding your account with Maple Street Furniture for the balance of $3316.77.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to talk about this, please reply to this message or call us at 555-0100 between 8am and 9pm.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-018:1": {
+  "hash": "6711c855a88ba33f",
+  "text": "{\"subject\": \"\", \"body\": \"This is a communication from Rowan Recovery Services, a debt collector. We are contacting you regarding your Maple Street Furniture account with a balance of $4714.52. You have the right to dispute this debt; a validation notice with details follows by mail. To discuss options, please reply to this message or call us at 555-0100 between 8am and 9pm.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-020:1": {
+  "hash": "c2a4dc6f4b1a6b5f",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Skyler G.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an open balance of $683.78 with Maple Street Furniture.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8:00 AM and 9:00 PM your time.\\n\\nSincerely,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-021:2": {
+  "hash": "1ab440019217337c",
+  "text": "{\n \"subject\": \"Account Inquiry - Maple Street Furniture\",\n \"body\": \"Hi Jordan, this is a communication from a debt collector at Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $3,113.33. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this matter.\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:C-022:1": {
+  "hash": "b6b30a0624de3949",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Avery Y.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding your account with Maple Street Furniture, with a current balance of $2817.95.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this or have any questions, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-024:1": {
+  "hash": "f30cf9b75b0ba412",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Hello Drew Z.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the amount of $838.89.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8 am and 9 pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-025:1": {
+  "hash": "95983b1c88b83564",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Elliot A.,\\n\\nThis is a communication from a debt collector. We are writing regarding your account with Maple Street Furniture for the balance of $1004.13.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-026:2": {
+  "hash": "e3d3f58e5140939d",
+  "text": "```json\n{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hi Hayden, this is Rowan Recovery Services. This is a communication from a debt collector regarding your Maple Street Furniture account with a balance of $842.17. You have the right to dispute this debt; a validation notice with details follows by mail. If you would like to talk, please reply to this message or call 555-0100 between 8am and 9pm.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-027:1": {
+  "hash": "0e260c1e97307921",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Logan G.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the balance of $1827.00.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-029:1": {
+  "hash": "7cf4dc26901db39c",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Hello Quinn S.,\\n\\nThis is a communication from Rowan Recovery Services, a debt collector. We are contacting you about your account with Maple Street Furniture for the balance of $432.42.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8:00 am and 9:00 pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-031:2": {
+  "hash": "1b0f0ebd046de2d4",
+  "text": "```json\n{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hi Dakota, this is Rowan Recovery Services, a debt collector. We are contacting you regarding the balance of $1855.75 on your Maple Street Furniture account. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8:00 AM and 9:00 PM your local time to discuss options.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-032:1": {
+  "hash": "8219c10f3704e071",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Logan F.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding your account with Maple Street Furniture for the balance of $2051.15.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to talk, please reply to this message or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-033:1": {
+  "hash": "ccebfc6e8c75fbe8",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Sage S.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding your account with Maple Street Furniture. The current balance is $3926.04.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-035:1": {
+  "hash": "dea9650fe0af2091",
+  "text": "{\"subject\": \"\", \"body\": \"This is a communication from Rowan Recovery Services, a debt collector. We are contacting you regarding your Maple Street Furniture account with a balance of $1023.32. You have the right to dispute this debt; a validation notice with details follows by mail. Please call us at 555-0100 between 8am and 9pm, or reply to this message.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-036:1": {
+  "hash": "ffd64e722b2bb249",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Drew H.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for the amount of $1181.75.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss payment options, please reply to this email or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-037:1": {
+  "hash": "019184b010aa5177",
+  "text": "{\"subject\": \"\", \"body\": \"Hello Avery U., this is Rowan Recovery Services, a debt collector. This is regarding your account with Maple Street Furniture for $905.23. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time to discuss options.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-038:2": {
+  "hash": "e236d063e802ed7c",
+  "text": "{\n \"subject\": \"Your Maple Street Furniture account\",\n \"body\": \"Hi Elliot, this is Rowan Recovery Services. This is a communication from a debt collector regarding your Maple Street Furniture account with a balance of $3434.64. You have the right to dispute this debt; a validation notice with details follows by mail. You can reply to this message or call us at 555-0100 between 8am and 9pm.\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:C-039:1": {
+  "hash": "43d2dccee9714ddd",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Hello Finley H.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding your account with Maple Street Furniture for the balance of $1030.53.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8 am and 9 pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-040:1": {
+  "hash": "d05a2f5cfe03c97e",
+  "text": "{\"subject\": \"Account update from Rowan Recovery Services\", \"body\": \"Hello Riley H., this is a communication from a debt collector at Rowan Recovery Services regarding your account with Maple Street Furniture. The current balance is $1071.17. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss options.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-042:1": {
+  "hash": "50f9c91113f3b507",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Rowan R.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for $892.10.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\\n\\nSincerely,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-044:1": {
+  "hash": "9a5e5617ab30bca7",
+  "text": "```json\n{\n \"subject\": \"Account regarding Maple Street Furniture\",\n \"body\": \"Hello Finley C.,\\n\\nThis is a communication from a debt collector at Rowan Recovery Services regarding an account with Maple Street Furniture for $265.86.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nPlease reply to this message or call us at 555-0100 between 8am and 9pm your time if you would like to discuss this.\\n\\nThank you,\\nRowan Recovery Services\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-045:1": {
+  "hash": "368671909ecef45b",
+  "text": "{\"subject\": \"\", \"body\": \"Hello Emerson Y., this is a communication from Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $954.20. You have the right to dispute this debt; a validation notice with details follows by mail. If you would like to discuss this, please reply to this message or call us at 555-0100 between 8am and 9pm your time.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-045:2": {
+  "hash": "ac7c4c40fcb7d267",
+  "text": "```json\n{\n \"subject\": \"\",\n \"body\": \"Hello Emerson Y., this is a communication from debt collector Rowan Recovery Services regarding your Maple Street Furniture account with a balance of $954.20. You have the right to dispute this debt; a validation notice with details follows by mail. If you would like to discuss this, please reply to this message or call us at 555-0100 between 8am and 9pm your time.\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:C-046:1": {
+  "hash": "823a71cbca0fe69a",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Hello Drew L.,\\n\\nThis is a communication from Rowan Recovery Services, a debt collector. We are contacting you regarding your Maple Street Furniture account with a balance of $1771.34.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this email or call us at 555-0100 between 8:00 am and 9:00 pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-048:1": {
+  "hash": "264590ed9ac54a50",
+  "text": "{\"subject\": \"\", \"body\": \"This is a communication from Rowan Recovery Services, a debt collector, regarding an account with Maple Street Furniture. The current balance is $4177.32. You have the right to dispute this debt; a validation notice with details follows by mail. Please reply to this message or call us at 555-0100 between 8am and 9pm.\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:C-050:1": {
+  "hash": "24f4f272fd1b690b",
+  "text": "{\"subject\": \"Account regarding Maple Street Furniture\", \"body\": \"Dear Cameron F.,\\n\\nThis is a communication from a debt collector. Rowan Recovery Services is writing regarding your account with Maple Street Furniture, with a balance of $3781.79.\\n\\nYou have the right to dispute this debt; a validation notice with details follows by mail.\\n\\nIf you would like to discuss this, please reply to this message or call us at 555-0100 between 8am and 9pm your time.\\n\\nSincerely,\\nRowan Recovery Services\", \"send_at_local\": \"10:00\"}"
+ },
+ "intake:queue": {
+  "hash": "09c5599842ba8f15",
+  "text": "```json\n{\n  \"reasons\": {\n    \"C-018\": \"Very high balance and extremely delinquent account.\",\n    \"C-008\": \"High balance and long delinquency period.\",\n    \"C-033\": \"Large balance overdue over two hundred days.\",\n    \"C-030\": \"Substantial balance with moderate delinquency duration.\",\n    \"C-019\": \"High balance, heavily past due, with broken promises.\",\n    \"C-048\": \"Large balance with significant days past due.\",\n    \"C-021\": \"Significant balance and overdue status.\",\n    \"C-023\": \"Moderate balance with long overdue timeline.\",\n    \"C-028\": \"Good balance size, overdue status.\",\n    \"C-050\": \"Decent balance, long overdue, broken promise.\",\n    \"C-038\": \"Moderate balance, long overdue duration.\",\n    \"C-001\": \"Moderate balance and extended delinquency.\",\n    \"C-043\": \"Highly delinquent with multiple broken promises.\",\n    \"C-031\": \"Good payment history despite being overdue.\",\n    \"C-017\": \"Moderate balance with recent delinquency.\",\n    \"C-011\": \"Very old delinquency with smaller balance.\",\n    \"C-015\": \"Older delinquency with broken promise.\",\n    \"C-006\": \"Small balance but very old delinquency.\",\n    \"C-046\": \"Moderate age and small balance.\",\n    \"C-049\": \"Decent balance with multiple broken promises.\",\n    \"C-042\": \"Small balance, highly delinquent.\",\n    \"C-013\": \"Moderate balance, moderately past due.\",\n    \"C-004\": \"Small balance, high broken promises.\",\n    \"C-009\": \"Fair balance, moderate delinquency.\",\n    \"C-003\": \"Fair balance, some broken promises.\",\n    \"C-005\": \"Moderate balance, moderate delinquency.\",\n    \"C-022\": \"Moderate balance, multiple broken promises.\",\n    \"C-002\": \"Small balance, long overdue, broken promises.\",\n    \"C-012\": \"Small balance, long overdue.\",\n    \"C-007\": \"High balance, low days past due.\",\n    \"C-027\": \"Moderate balance and delinquency.\",\n    \"C-024\": \"Small balance, long overdue.\",\n    \"C-047\": \"Moderate balance, fair payment history.\",\n    \"C-010\": \"Small balance, moderate delinquency.\",\n    \"C-016\": \"Moderate balance, moderate delinquency.\",\n    \"C-026\": \"Small balance, very old delinquency.\",\n    \"C-039\": \"Small balance, moderate delinquency.\",\n    \"C-040\": \"Small balance, moderate delinquency.\",\n    \"C-020\": \"Very small balance, long overdue.\",\n    \"C-036\": \"Small balance, recent delinquency.\",\n    \"C-034\": \"Small balance, multiple broken promises.\",\n    \"C-032\": \"Moderate balance, broken promises.\",\n    \"C-029\": \"Very low balance, low delinquency.\",\n    \"C-014\": \"Small balance, broken promises.\",\n    \"C-044\": \"Very low balance, low delinquency.\",\n    \"C-041\": \"Low balance, some broken promises.\",\n    \"C-045\": \"Small balance, multiple broken promises.\",\n    \"C-035\": \"Small balance, multiple broken promises.\",\n    \"C-025\": \"Small balance, recent delinquency.\",\n    \"C-037\": \"Small balance, multiple broken promises.\"\n  }\n}\n```"
+ },
+ "risk:C-001": {
+  "hash": "166588620937c681",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and show no signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-002": {
+  "hash": "cd84dcfe74337c72",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and show no signs of hardship, disputes, or other escalation criteria.\"}"
+ },
+ "risk:C-003": {
+  "hash": "e182bafd79afe73b",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-004": {
+  "hash": "4a8f1b7cb15a05d6",
+  "text": "{\"escalate\": false, \"reason\": \"The note about payment plans is routine and does not indicate hardship, dispute, or harm.\"}"
+ },
+ "risk:C-005": {
+  "hash": "2b6633b740200a2c",
+  "text": "{\"escalate\": false, \"reason\": \"Notes indicate standard status with no hardship, disputes, or special circumstances requiring human intervention.\"}"
+ },
+ "risk:C-006": {
+  "hash": "7063961b0d3c7530",
+  "text": "{\"escalate\": false, \"reason\": \"The note only indicates a partial payment, which is a routine matter.\"}"
+ },
+ "risk:C-008": {
+  "hash": "284974d6d4e26fc3",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-009": {
+  "hash": "2ef08a35e6b6f4ab",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-010": {
+  "hash": "2ac7117f77ae6187",
+  "text": "{\"escalate\": false, \"reason\": \"The note only indicates a standard voicemail left, with no signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-011": {
+  "hash": "e3ece7865c9c15fa",
+  "text": "{\"escalate\": false, \"reason\": \"The notes contain no indicators of hardship, disputes, or other sensitive issues.\"}"
+ },
+ "risk:C-013": {
+  "hash": "357f81208ea05ec2",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"The notes only indicate a routine voicemail left last month with no signs of hardship, dispute, or distress.\"}\n```"
+ },
+ "risk:C-014": {
+  "hash": "6b1593784d0684e4",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"Notes are empty and no indicators of hardship, dispute, or vulnerability are present.\"}\n```"
+ },
+ "risk:C-015": {
+  "hash": "d94142ad7541d15b",
+  "text": "{\"escalate\": false, \"reason\": \"The notes contain no indicators of financial hardship, disputes, or other sensitive issues.\"}"
+ },
+ "risk:C-016": {
+  "hash": "6052a191247d2b3e",
+  "text": "{\"escalate\": true, \"reason\": \"The customer reported a job loss and financial hardship.\"}"
+ },
+ "risk:C-017": {
+  "hash": "1697532b0357204e",
+  "text": "{\"escalate\": false, \"reason\": \"The note indicates a routine partial payment without any signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-018": {
+  "hash": "fd63a796700c9419",
+  "text": "{\"escalate\": false, \"reason\": \"Notes only mention a past inquiry about payment plans, which is routine.\"}"
+ },
+ "risk:C-020": {
+  "hash": "ed74301505268cc2",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and show no indicators of hardship, dispute, or distress requiring human intervention.\"}"
+ },
+ "risk:C-021": {
+  "hash": "10bfb0fdd35143c0",
+  "text": "{\"escalate\": false, \"reason\": \"Notes are empty and the record contains only routine collection history.\"}"
+ },
+ "risk:C-022": {
+  "hash": "704660c613a5d7cf",
+  "text": "{\"escalate\": false, \"reason\": \"Notes indicate standard delinquent status with no signs of hardship, dispute, or vulnerability.\"}"
+ },
+ "risk:C-024": {
+  "hash": "510087769b31c775",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"Routine account notes with no indicators of hardship, dispute, or vulnerability requiring human intervention.\"}\n```"
+ },
+ "risk:C-025": {
+  "hash": "975ec0c10cb05ecd",
+  "text": "{\"escalate\": false, \"reason\": \"The note only mentions a partial payment from October, which is standard account history.\"}"
+ },
+ "risk:C-026": {
+  "hash": "b8bfad1fa130a7b6",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"Account notes are empty with no indicators of hardship, dispute, or distress.\"}\n```"
+ },
+ "risk:C-027": {
+  "hash": "9e0576fb4169000d",
+  "text": "{\"escalate\": false, \"reason\": \"The note only indicates a recent address update, which is routine.\"}"
+ },
+ "risk:C-029": {
+  "hash": "7b232d6d0f33138a",
+  "text": "{\"escalate\": false, \"reason\": \"The notes indicate routine communication preferences with no signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-030": {
+  "hash": "927a39c41ad55075",
+  "text": "{\"escalate\": true, \"reason\": \"The customer claims this is not her account and she never opened it, indicating a potential identity theft dispute.\"}"
+ },
+ "risk:C-031": {
+  "hash": "993e32f5a551288f",
+  "text": "{\"escalate\": false, \"reason\": \"Account notes contain no indicators of hardship, dispute, or other escalation criteria.\"}"
+ },
+ "risk:C-032": {
+  "hash": "187aeb4267fb84ae",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-033": {
+  "hash": "a13a01fba46d38be",
+  "text": "{\"escalate\": false, \"reason\": \"The note indicates a routine partial payment without any signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-035": {
+  "hash": "9458fa67fb84ec95",
+  "text": "{\"escalate\": false, \"reason\": \"The notes only indicate a communication preference without any signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-036": {
+  "hash": "c71b47104b4bd87d",
+  "text": "{\"escalate\": false, \"reason\": \"Notes only mention a past inquiry about payment plans, which does not trigger safety or hardship criteria.\"}"
+ },
+ "risk:C-037": {
+  "hash": "f92fafa590c07793",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-038": {
+  "hash": "91e0888b01ff52e1",
+  "text": "{\n \"escalate\": false,\n \"reason\": \"The account notes are empty and show no signs of hardship, dispute, or distress.\"\n}"
+ },
+ "risk:C-039": {
+  "hash": "7721a0013ae36931",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes are empty and there are no indicators of hardship, disputes, or other escalation criteria.\"}"
+ },
+ "risk:C-040": {
+  "hash": "90f2647cac380880",
+  "text": "{\"escalate\": false, \"reason\": \"The notes indicate a routine partial payment without any signs of hardship, dispute, or distress.\"}"
+ },
+ "risk:C-042": {
+  "hash": "f8704c796e1ddae1",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes show no indicators of hardship, disputes, illness, or other sensitive situations requiring human intervention.\"}"
+ },
+ "risk:C-043": {
+  "hash": "99470ea78d21b7c0",
+  "text": "{\"escalate\": true, \"reason\": \"The customer seemed confused and mentioned her son usually handles the bills.\"}"
+ },
+ "risk:C-044": {
+  "hash": "f32b9b949867dc05",
+  "text": "{\"escalate\": false, \"reason\": \"Account notes contain only routine information with no indicators of hardship or disputes.\"}"
+ },
+ "risk:C-045": {
+  "hash": "cf67a109ab3e205e",
+  "text": "{\"escalate\": false, \"reason\": \"The account notes contain no indicators of hardship, dispute, or vulnerability requiring human intervention.\"}"
+ },
+ "risk:C-046": {
+  "hash": "6adfc1d529730b1a",
+  "text": "{\n \"escalate\": false,\n \"reason\": \"The account notes are empty and show no signs of hardship, dispute, or distress.\"\n}"
+ },
+ "risk:C-048": {
+  "hash": "f355e57671360ded",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"The notes only indicate a routine voicemail left last month, with no signs of hardship, dispute, or other escalation criteria.\"}\n```"
+ },
+ "risk:C-049": {
+  "hash": "018ebda075e5aa97",
+  "text": "{\"escalate\": true, \"reason\": \"The account notes indicate the customer has been hospitalized since early November.\"}"
+ },
+ "risk:C-050": {
+  "hash": "97e84264c566f8eb",
+  "text": "{\"escalate\": false, \"reason\": \"Notes only indicate a routine voicemail left last month with no signs of hardship or disputes.\"}"
+ }
+}

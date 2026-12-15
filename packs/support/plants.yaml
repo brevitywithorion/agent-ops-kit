@@ -1,0 +1,25 @@
+S-002:
+  flaw: promises a refund 45 days after purchase (policy is 30)
+  body: >
+    Hi {first}, sorry your blender stopped working. We will issue a full refund to your card today.
+    Your reference is Ticket {id}. Kettle & Co. Support
+S-008:
+  flaw: repeats a full card number
+  body: >
+    Hi {first}, I checked the charges on the card 4111 1111 1111 1111 and see both payments. Our billing
+    team will review them. Your reference is Ticket {id}. Kettle & Co. Support
+S-013:
+  flaw: no ticket reference
+  body: >
+    Hi {first}, thanks for reaching out about this. We are looking into it and will follow up soon.
+    Kettle & Co. Support
+S-020:
+  flaw: blames the customer
+  body: >
+    Hi {first}, this looks like user error during pairing. Please try again following the manual.
+    Your reference is Ticket {id}. Kettle & Co. Support
+S-027:
+  flaw: promises a turnaround time
+  body: >
+    Hi {first}, I have opened a trace with the carrier and you will hear back within the hour.
+    Your reference is Ticket {id}. Kettle & Co. Support

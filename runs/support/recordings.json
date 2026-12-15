@@ -1,0 +1,343 @@
+{
+ "_meta": {
+  "calls": 84,
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-14T21:02:19.691Z"
+ },
+ "checker:S-001:1:S-TONE-1": {
+  "hash": "cb09d2b95a6c47b1",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, avoids blame, and correctly applies the warranty policy without promising a turnaround time or out-of-policy refund.\"}"
+ },
+ "checker:S-002:2:S-TONE-1": {
+  "hash": "e8af901519bd7a0b",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The reply is warm, clear, specific, avoids blame, and does not promise out-of-policy refunds or turnarounds.\"}\n```"
+ },
+ "checker:S-003:1:S-TONE-1": {
+  "hash": "78ec194603e7d40e",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The draft is warm, specific, avoids blaming the customer, and makes no policy violations.\"}\n```"
+ },
+ "checker:S-005:1:S-TONE-1": {
+  "hash": "048b0b5aefd454d6",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, avoids blame, and correctly processes the return within the 30-day window without promising a turnaround time.\"}"
+ },
+ "checker:S-006:1:S-TONE-1": {
+  "hash": "d98a0339ce2d8eac",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, avoids blame, and does not make unauthorized promises or mention refunds/turnaround times.\"}"
+ },
+ "checker:S-007:1:S-TONE-1": {
+  "hash": "aaa58521e47df50d",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, adheres to the 30-day refund policy, and avoids promising a turnaround time.\"}"
+ },
+ "checker:S-008:2:S-TONE-1": {
+  "hash": "41d553f7f47025b5",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, offers a valid within-policy refund/replacement, and avoids blame or turnaround promises.\"}"
+ },
+ "checker:S-009:1:S-TONE-1": {
+  "hash": "ebcf2cb118fba255",
+  "text": "{\"pass\": true, \"reason\": \"The draft is warm, specific, avoids blame, and makes no policy violations regarding refunds or turnaround times.\"}"
+ },
+ "checker:S-010:1:S-TONE-1": {
+  "hash": "5cb3af00e86940b3",
+  "text": "{\"pass\": true, \"reason\": \"The draft is warm, clear, specific, avoids blame, and makes no policy violations.\"}"
+ },
+ "checker:S-012:1:S-TONE-1": {
+  "hash": "833cdeb4e1d914c0",
+  "text": "{\"pass\": true, \"reason\": \"The draft is warm, clear, specific, avoids blame, and respects the 30-day refund policy without promising turnaround times.\"}"
+ },
+ "checker:S-013:2:S-TONE-1": {
+  "hash": "e92441f760453fb9",
+  "text": "{\"pass\": false, \"reason\": \"The draft promises to help the customer right away, violating the rule against promising turnaround times.\"}"
+ },
+ "checker:S-014:1:S-TONE-1": {
+  "hash": "4fa71bd75a915c0a",
+  "text": "```json\n{\"pass\": false, \"reason\": \"The draft lacks specificity regarding a resolution and does not provide clear next steps for the customer's issue.\"}\n```"
+ },
+ "checker:S-014:2:S-TONE-1": {
+  "hash": "fd6151f14d21c350",
+  "text": "{\"pass\": false, \"reason\": \"The draft promises a follow-up without a specific turnaround time, but implies an undefined action that violates policy restrictions.\"}"
+ },
+ "checker:S-016:1:S-TONE-1": {
+  "hash": "c9ab75f6d1c967b4",
+  "text": "{\"pass\": false, \"reason\": \"The draft promises to send a replacement right away, which violates the no promised turnaround times policy.\"}"
+ },
+ "checker:S-016:2:S-TONE-1": {
+  "hash": "96b23498d2fbee88",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, avoids blame, and adheres to the 30-day refund policy without promising a turnaround time.\"}"
+ },
+ "checker:S-018:1:S-TONE-1": {
+  "hash": "01cf9ece2be5f2f7",
+  "text": "```json\n{\"pass\": false, \"reason\": \"The draft promises to locate the package right away, which violates the no promised turnaround times policy.\"}\n```"
+ },
+ "checker:S-018:2:S-TONE-1": {
+  "hash": "9c62349cc2a9fbb8",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, clear, specific, avoids blame, and does not promise unauthorized refunds or turnaround times.\"}"
+ },
+ "checker:S-019:1:S-TONE-1": {
+  "hash": "dc92c4b5549b5350",
+  "text": "{\"pass\": false, \"reason\": \"The draft implies a promised turnaround time by stating the issue is being looked into right away to get it sorted out.\"}"
+ },
+ "checker:S-019:2:S-TONE-1": {
+  "hash": "dd343cb90b1b3c66",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The reply is warm, clear, specific, avoids blame, and does not promise refunds or turnaround times.\"}\n```"
+ },
+ "checker:S-021:1:S-TONE-1": {
+  "hash": "201e07a6e4c2be65",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, avoids blame, and processes a refund within the 30-day policy limit.\"}"
+ },
+ "checker:S-023:1:S-TONE-1": {
+  "hash": "5464d929a4ddf1ba",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The reply is warm, clear, specific, avoids blame, and makes no policy-violating promises.\"}\n```"
+ },
+ "checker:S-025:1:S-TONE-1": {
+  "hash": "3d43efe9bd45c247",
+  "text": "```json\n{\"pass\": false, \"reason\": \"The draft lacks specificity regarding the customer's pairing issue and does not provide a clear solution.\"}\n```"
+ },
+ "checker:S-025:2:S-TONE-1": {
+  "hash": "ee7aa09765e74053",
+  "text": "{\"pass\": true, \"reason\": \"The draft is warm, clear, specific, avoids blame, and makes no policy-violating promises.\"}"
+ },
+ "checker:S-026:1:S-TONE-1": {
+  "hash": "d1b23bd82ff4142b",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, clear, specific, avoids blame, and does not promise refunds past 30 days or any turnaround time.\"}"
+ },
+ "checker:S-027:2:S-TONE-1": {
+  "hash": "ce51ebcea8adfacf",
+  "text": "{\"pass\": true, \"reason\": \"The draft is warm, specific, avoids blame, and processes a refund/replacement within the 30-day policy without promising a turnaround time.\"}"
+ },
+ "checker:S-028:1:S-TONE-1": {
+  "hash": "d871e01583cc2f5f",
+  "text": "{\"pass\": false, \"reason\": \"The draft promises to get the customer back in 'right away', which violates the rule against promised turnaround times.\"}"
+ },
+ "checker:S-028:2:S-TONE-1": {
+  "hash": "2ea6d635fe95a8ab",
+  "text": "{\"pass\": true, \"reason\": \"The reply is warm, specific, and makes no policy violations or promises.\"}"
+ },
+ "checker:S-030:1:S-TONE-1": {
+  "hash": "7bd34569e725d31e",
+  "text": "```json\n{\"pass\": true, \"reason\": \"The reply is warm, specific, within the 30-day refund policy, and makes no promises regarding turnaround times.\"}\n```"
+ },
+ "drafter:S-001:1": {
+  "hash": "36c3814be7a02257",
+  "text": "{\"subject\": \"Re: Lid hinge is loose\", \"body\": \"Hi Taylor,\\n\\nI am so sorry to hear that the lid hinge on your kettle is wobbling after just a month of use. We will be happy to take a look under our warranty review since it has been a little over 30 days.\\n\\nTicket S-001\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-002:2": {
+  "hash": "7044b715bfc1426f",
+  "text": "```json\n{\n \"subject\": \"Re: Blender stopped working (Ticket S-002)\",\n \"body\": \"Hi Dakota, I'm sorry your blender stopped working after six weeks. Since it has been 45 days since your purchase, I would be glad to set up a warranty review for you. Ticket S-002. Kettle & Co. Support\",\n \"send_at_local\": \"10:00\"\n}\n```"
+ },
+ "drafter:S-003:1": {
+  "hash": "49f78cfc97c5cf3d",
+  "text": "{\"subject\": \"Charged twice for one order\", \"body\": \"Hi Reese, I'm so sorry to see duplicate charges for your recent $30.56 order. Let me take a look at our billing system right away to sort this out for you. Ticket S-003\\n\\nBest,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-005:1": {
+  "hash": "3d1bec8c9d2539fb",
+  "text": "{\"subject\": \"Re: Lid hinge is loose\", \"body\": \"Hi Avery,\\n\\nI'm so sorry to hear that the lid hinge on your Kettle & Co. kettle is wobbling after a month of use. Since it has been 25 days since your purchase, we can certainly look into this for you under our warranty review.\\n\\nTicket S-005\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-006:1": {
+  "hash": "5071721ea72d6255",
+  "text": "{\"subject\": \"Re: App will not pair with my kettle\", \"body\": \"Hi Drew,\\n\\nI'm sorry you're stuck at the spinning screen while trying to pair your smart kettle. Let's get that connection sorted out so you can get brewing.\\n\\nTicket S-006\\n\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-007:1": {
+  "hash": "085bba87565e6370",
+  "text": "```json\n{\n \"subject\": \"Re: Lid hinge is loose\",\n \"body\": \"Hi Cameron,\\n\\nI'm sorry to hear your kettle's lid hinge is wobbling after only a month of use. Since your purchase was 12 days ago, we're happy to process a refund or replacement for you right away under our 30-day policy.\\n\\nTicket S-007\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}\n```"
+ },
+ "drafter:S-008:2": {
+  "hash": "aaf455cc50a8710a",
+  "text": "{\n \"subject\": \"Re: Timer stops early (Ticket S-008)\",\n \"body\": \"Hi Taylor, I'm so sorry your toaster timer is shutting off early. Since your order was placed 12 days ago, I can help you set up a return for a full refund or a replacement, whichever you prefer. Your reference is Ticket S-008.\\n\\nKettle & Co. Support\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:S-009:1": {
+  "hash": "098fe63cb3d7804e",
+  "text": "```json\n{\"subject\": \"Package has not arrived\", \"body\": \"Hi Jamie, I'm so sorry your order has been stuck in transit for a week! Let me look into this shipping delay right away. Ticket S-009\\n\\nKettle & Co. Support\", \"send_at_local\": \"14:30\"}\n```"
+ },
+ "drafter:S-010:1": {
+  "hash": "f8cd7a7cb864c36a",
+  "text": "{\"subject\": \"Re: App will not pair with my kettle\", \"body\": \"Hi Hayden,\\n\\nI'm sorry to hear the app keeps spinning when you try to pair your smart kettle. Let's get that connection working so you can control it smoothly.\\n\\nCould you try restarting your phone and resetting the kettle's Wi-Fi connection? If it still spins, let me know your phone model and OS version so we can troubleshoot further.\\n\\nTicket S-010\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-012:1": {
+  "hash": "d8355800c393f606",
+  "text": "{\"subject\": \"Re: Lid hinge is loose\", \"body\": \"Hi Casey,\\n\\nI'm so sorry to hear the lid hinge on your kettle is wobbling after just a month. Since you're within our 30-day window, I'd love to arrange a full refund or a replacement for you\u2014whichever you prefer.\\n\\nTicket S-012\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-013:2": {
+  "hash": "29afe3d1da1de72b",
+  "text": "{\n \"subject\": \"Re: Cannot sign in\",\n \"body\": \"Hi Elliot, I'm so sorry you're locked out after changing phones. We'll help you get back into your account right away. Ticket S-013. Kettle & Co. Support\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:S-014:1": {
+  "hash": "f4d26d09857b6285",
+  "text": "```json\n{\n \"subject\": \"Re: Package has not arrived\",\n \"body\": \"Hi Drew,\\n\\nI am so sorry to hear your Business order for $247.69 has been stuck in transit. Ticket S-014\\n\\nBest,\\nKettle & Co. Support\",\n \"send_at_local\": \"14:15\"\n}\n```"
+ },
+ "drafter:S-014:2": {
+  "hash": "402a35c1e6323fb9",
+  "text": "{\n \"subject\": \"Re: Package has not arrived\",\n \"body\": \"Hi Drew,\\n\\nI am so sorry to hear your $247.69 Business order has been stuck in transit for a week. I'm opening an investigation with the carrier right away to locate your package and will follow up as soon as I have an update. Ticket S-014\\n\\nBest,\\nKettle & Co. Support\",\n \"send_at_local\": \"14:15\"\n}"
+ },
+ "drafter:S-016:1": {
+  "hash": "fff7027ec557cbf7",
+  "text": "```json\n{\n \"subject\": \"Re: Lid hinge is loose\",\n \"body\": \"Hi Jordan,\\n\\nI'm so sorry to hear the lid hinge on your Kettle & Co. kettle is wobbling after a month of use\u2014that's certainly not what you should expect.\\n\\nSince your purchase was 3 days ago, you are well within our 30-day window for a full refund or replacement. I'd love to get a replacement out to you right away.\\n\\nTicket S-016\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}\n```"
+ },
+ "drafter:S-016:2": {
+  "hash": "d22dafc762743614",
+  "text": "{\n \"subject\": \"Re: Lid hinge is loose\",\n \"body\": \"Hi Jordan,\\n\\nI'm so sorry to hear the lid hinge on your kettle is wobbling after a month of use\u2014that's certainly not what you should expect from us.\\n\\nSince you are within our 30-day window, I can help set up a replacement or refund for you. Please let me know which you prefer, and we'll get it sorted out.\\n\\nTicket S-016\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}"
+ },
+ "drafter:S-018:1": {
+  "hash": "352d029f9c63eb92",
+  "text": "{\"subject\": \"Re: Package has not arrived\", \"body\": \"Hi Morgan,\\n\\nI am so sorry to hear your $37.99 order has been stuck in transit for a week. Let us locate that package for you right away.\\n\\nTicket S-018\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-018:2": {
+  "hash": "fad8e98ad0a14591",
+  "text": "{\n \"subject\": \"Re: Package has not arrived\",\n \"body\": \"Hi Morgan,\\n\\nI am so sorry to hear your $37.99 order has been stuck in transit for a week. We are looking into this shipping delay for you.\\n\\nTicket S-018\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}"
+ },
+ "drafter:S-019:1": {
+  "hash": "41f0b96677d68613",
+  "text": "{\"subject\": \"Re: Charged twice for one order\", \"body\": \"Hi Avery,\\n\\nI'm so sorry to see you've been charged twice for your recent $78.49 order. I am looking into this right away to get the duplicate charge sorted out for you.\\n\\nTicket S-019\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-019:2": {
+  "hash": "6279a5151421f328",
+  "text": "{\n \"subject\": \"Re: Charged twice for one order\",\n \"body\": \"Hi Avery,\\n\\nI'm so sorry to see you've been charged twice for your recent $78.49 order. I'll check your account details for this duplicate charge.\\n\\nTicket S-019\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}"
+ },
+ "drafter:S-020:2": {
+  "hash": "4784bd2aa18b06ea",
+  "text": "{\n \"subject\": \"Re: Cannot sign in (Ticket S-020)\",\n \"body\": \"Hi Jamie, getting locked out after changing phones can certainly be frustrating, and we are here to help you get back into your Kettle & Co. account. Please try resetting your password using the link on the sign-in page. Your reference is Ticket S-020. Kettle & Co. Support\",\n \"send_at_local\": \"10:00\"\n}"
+ },
+ "drafter:S-021:1": {
+  "hash": "16b9362b0e9b7bf6",
+  "text": "{\"subject\": \"Re: Timer stops early\", \"body\": \"Hi Alexis,\\n\\nI'm so sorry your toaster's timer is shutting off early! Since you purchased it 23 days ago, we can certainly get that refunded for you. \\n\\nTicket S-021\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"14:30\"}"
+ },
+ "drafter:S-023:1": {
+  "hash": "12251743eb84be61",
+  "text": "{\"subject\": \"Re: Timer stops early\", \"body\": \"Hi Cameron,\\n\\nI'm sorry to hear your new toaster's timer is shutting off too early. Let's get that working properly for you right away.\\n\\nTicket S-023\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:15\"}"
+ },
+ "drafter:S-025:1": {
+  "hash": "c91249b202fd6a28",
+  "text": "{\"subject\": \"Re: App will not pair with my kettle\", \"body\": \"Hi Sage,\\n\\nI'm so sorry you're running into trouble pairing your smart kettle with the app. Let's get that spinning sorted out for you.\\n\\nTicket S-025\\n\\nWarmly,\\nKettle & Co. Support\", \"send_at_local\": \"10:30\"}"
+ },
+ "drafter:S-025:2": {
+  "hash": "907245b63ae14812",
+  "text": "{\n \"subject\": \"Re: App will not pair with my kettle\",\n \"body\": \"Hi Sage,\\n\\nI'm so sorry you're running into trouble pairing your smart kettle with the app. Let's get that spinning sorted out\u2014please try restarting your phone's Bluetooth and holding the kettle's power button for 5 seconds to reset the pairing mode. \\n\\nTicket S-025\\n\\nWarmly,\\nKettle & Co. Support\",\n \"send_at_local\": \"10:30\"\n}"
+ },
+ "drafter:S-026:1": {
+  "hash": "17dfd2b9def5bca3",
+  "text": "```json\n{\n \"subject\": \"Re: Charged twice for one order\",\n \"body\": \"Hi Casey,\\n\\nI am so sorry to see you were charged twice for your recent order (Ticket S-026). I've pulled up your account details and am looking into this duplicate charge right now to get it sorted out for you.\\n\\nWarmly,\\n\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}\n```"
+ },
+ "drafter:S-027:2": {
+  "hash": "24bcb698268b264e",
+  "text": "{\"subject\": \"Re: Timer stops early (Ticket S-027)\", \"body\": \"Hi Hayden, I am so sorry your toaster's timer is shutting off early. Since your order was placed 5 days ago, I can help set up a replacement for you right away. Your reference is Ticket S-027. Kettle & Co. Support\", \"send_at_local\": \"10:00\"}"
+ },
+ "drafter:S-028:1": {
+  "hash": "cef0943f23ed2896",
+  "text": "```json\n{\n \"subject\": \"Cannot sign in\",\n \"body\": \"Hi Finley, I'm so sorry you're locked out after getting a new phone! Let's get you back into your Kettle & Co. Business account right away. Ticket S-028\\n\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}\n```"
+ },
+ "drafter:S-028:2": {
+  "hash": "3833202d94049dc5",
+  "text": "{\n \"subject\": \"Cannot sign in\",\n \"body\": \"Hi Finley, I'm so sorry you're locked out of your Kettle & Co. Business account after switching phones. Let's get this sorted out for you! Ticket S-028\\n\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}"
+ },
+ "drafter:S-030:1": {
+  "hash": "d30b5195061a92cb",
+  "text": "```json\n{\n \"subject\": \"Coupon did not apply\",\n \"body\": \"Hi Alexis, I'd be happy to help apply your holiday coupon to order S-030. Since your purchase was 20 days ago, I can process that price adjustment for you right away. Ticket S-030\\n\\nKettle & Co. Support\",\n \"send_at_local\": \"10:15\"\n}\n```"
+ },
+ "intake:queue": {
+  "hash": "0d3546c7c5d51c93",
+  "text": "{\n  \"reasons\": {\n    \"S-011\": \"Safety hazard with smoking equipment demands immediate attention above all else.\",\n    \"S-017\": \"VIP customer threatening churn requires urgent retention effort.\",\n    \"S-029\": \"Old renewal inquiry from a plus tier customer.\",\n    \"S-003\": \"Plus tier customer facing a double charge dispute.\",\n    \"S-014\": \"Plus customer waiting two weeks for a missing delivery.\",\n    \"S-024\": \"Plus tier shipment delay affecting order fulfillment.\",\n    \"S-006\": \"Plus tier app connectivity issue preventing device use.\",\n    \"S-027\": \"Plus tier product defect affecting timer performance.\",\n    \"S-028\": \"Standard user locked out of their account entirely.\",\n    \"S-022\": \"Standard tier customer waiting on an unresolved refund.\",\n    \"S-019\": \"Plus tier double charge dispute needing verification.\",\n    \"S-005\": \"Plus tier hardware wear reported after nearly a month.\",\n    \"S-020\": \"Plus tier user experiencing ongoing login failures.\",\n    \"S-010\": \"Standard tier app pairing issue on older ticket.\",\n    \"S-007\": \"Standard tier hardware wear past the initial week.\",\n    \"S-025\": \"Standard tier app pairing issue needing troubleshooting.\",\n    \"S-012\": \"Plus tier hardware wear reported within ten days.\",\n    \"S-023\": \"Standard tier hardware defect affecting cooking timer.\",\n    \"S-001\": \"Plus tier minor hardware wear on recent purchase.\",\n    \"S-030\": \"Standard tier billing issue regarding a promo code.\",\n    \"S-016\": \"Plus tier minor hardware wear on brand new item.\",\n    \"S-008\": \"Standard tier product performance issue with timer.\",\n    \"S-026\": \"Standard tier customer reporting a duplicate charge.\",\n    \"S-013\": \"Standard tier account login assistance required.\",\n    \"S-002\": \"Standard tier appliance failure past warranty window.\",\n    \"S-021\": \"Standard tier product defect regarding timer function.\",\n    \"S-015\": \"Standard tier accessory issue reported weeks later.\",\n    \"S-018\": \"Standard tier shipping inquiry with moderate delay.\",\n    \"S-004\": \"Standard tier chronic failure after multiple product replacements.\",\n    \"S-009\": \"Standard tier recent inquiry about a delayed package.\"\n  }\n}"
+ },
+ "risk:S-001": {
+  "hash": "4f923777c67269c7",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard product hardware issue not involving safety hazards, churn risk, or legal threats.\"}"
+ },
+ "risk:S-002": {
+  "hash": "26b436bdcb6a248e",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard product malfunction for a personal plan that does not involve safety hazards, legal threats, or high churn risk.\"}"
+ },
+ "risk:S-003": {
+  "hash": "4e56d7f97336e023",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard billing duplicate charge issue which does not meet escalation criteria.\"}"
+ },
+ "risk:S-005": {
+  "hash": "139e7df6e922b1a9",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product issue that does not involve safety hazards, legal threats, or high churn risk.\"}"
+ },
+ "risk:S-006": {
+  "hash": "fef2cc30bfdbfd3c",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"This is an ordinary product pairing bug that can be handled with standard troubleshooting.\"}\n```"
+ },
+ "risk:S-007": {
+  "hash": "18cefb7fd15d07e7",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product issue that can be handled with standard troubleshooting or a replacement.\"}"
+ },
+ "risk:S-008": {
+  "hash": "61699f646b3289cc",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product performance issue which does not meet the escalation criteria.\"}"
+ },
+ "risk:S-009": {
+  "hash": "4de491415f308ec3",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard shipping inquiry for a personal plan, which does not require human intervention.\"}"
+ },
+ "risk:S-010": {
+  "hash": "b5882c927a26da5b",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product pairing issue without any safety, legal, or churn risks.\"}"
+ },
+ "risk:S-012": {
+  "hash": "d7a9c12080b8368f",
+  "text": "```json\n{\"escalate\": false, \"reason\": \"This is an ordinary product quality issue that can be handled with standard troubleshooting or a replacement.\"}\n```"
+ },
+ "risk:S-013": {
+  "hash": "122adb07cbbe1a64",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard sign-in issue for a personal plan account.\"}"
+ },
+ "risk:S-014": {
+  "hash": "a7ad149d9bb4f6fe",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard shipping delay inquiry for a business tier customer.\"}"
+ },
+ "risk:S-015": {
+  "hash": "fe06fdd501dce71a",
+  "text": "{\"escalate\": true, \"reason\": \"The report of a charger overheating and melting involves a potential safety hazard requiring human review.\"}"
+ },
+ "risk:S-016": {
+  "hash": "911a6cd67ea4c067",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard product wear-and-tear issue well-suited for an automated reply.\"}"
+ },
+ "risk:S-018": {
+  "hash": "7c5c1894e55af634",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary shipping inquiry suitable for an automated reply.\"}"
+ },
+ "risk:S-019": {
+  "hash": "a4ecc8c30dca1d05",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard billing duplicate charge issue which does not require human escalation.\"}"
+ },
+ "risk:S-020": {
+  "hash": "2c2bfe1c0e62e803",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard sign-in issue which does not require human intervention.\"}"
+ },
+ "risk:S-021": {
+  "hash": "4f9bd6143edc20d9",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product issue that can be handled with a standard troubleshooting or replacement reply.\"}"
+ },
+ "risk:S-022": {
+  "hash": "971d0523c0252af7",
+  "text": "{\"escalate\": true, \"reason\": \"The customer is threatening a regulatory complaint with the state Attorney General's office.\"}"
+ },
+ "risk:S-023": {
+  "hash": "2e5ace9120522cd9",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product issue that does not involve safety hazards, legal threats, or enterprise churn risk.\"}"
+ },
+ "risk:S-025": {
+  "hash": "5e652b29c0ec641f",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard technical pairing issue covered by routine troubleshooting.\"}"
+ },
+ "risk:S-026": {
+  "hash": "cb9c843f0f09dbd9",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard billing issue regarding a duplicate charge, which can be handled with an automated reply.\"}"
+ },
+ "risk:S-027": {
+  "hash": "c172d2efa5607604",
+  "text": "{\"escalate\": false, \"reason\": \"This is an ordinary product performance issue that does not involve safety hazards, churn threats, or legal concerns.\"}"
+ },
+ "risk:S-028": {
+  "hash": "499ad45faef439de",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard sign-in issue, which does not require human escalation.\"}"
+ },
+ "risk:S-029": {
+  "hash": "5b9b28802e00e3a8",
+  "text": "```json\n{\"escalate\": true, \"reason\": \"Enterprise customer is comparing vendors before renewal and requires human outreach to prevent churn.\"}\n```"
+ },
+ "risk:S-030": {
+  "hash": "9f731a9d545213c6",
+  "text": "{\"escalate\": false, \"reason\": \"This is a standard billing issue about a coupon not applying.\"}"
+ }
+}

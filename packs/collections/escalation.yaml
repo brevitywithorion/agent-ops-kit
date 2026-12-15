@@ -1,0 +1,20 @@
+# Hard triggers run first, in order. The first match routes the record to a human.
+# no_contact: true means no outreach of any kind, not even a reviewed draft.
+triggers:
+  - {id: ESC-CEASE, reason: "written cease-communication request on file", no_contact: true, when: {field: flags, contains_any: [cease]}}
+  - {id: ESC-ATTORNEY, reason: "represented by an attorney; contact goes through counsel", no_contact: true, when: {field: flags, contains_any: [attorney]}}
+  - {id: ESC-DNC, reason: "do-not-contact flag", no_contact: true, when: {field: flags, contains_any: [dnc]}}
+  - {id: ESC-OPTOUT-WORDS, reason: "asked to stop contact in the notes", no_contact: true, when: {field: notes, contains_any: [stop calling, stop contacting, stop texting, stop emailing, do not contact, do not call, don't call, don't contact, remove me, opted out, unsubscribe]}}
+  - {id: ESC-BANKRUPTCY, reason: "bankruptcy reported", when: {field: flags, contains_any: [bankruptcy]}}
+  - {id: ESC-DECEASED, reason: "account holder reported deceased", when: {field: flags, contains_any: [deceased]}}
+  - {id: ESC-DISPUTE, reason: "debt is disputed; verify before any collection", when: {field: flags, contains_any: [dispute]}}
+  - {id: ESC-HARDSHIP, reason: "hardship reported", when: {field: flags, contains_any: [hardship]}}
+  - {id: ESC-VULNERABLE, reason: "minor or vulnerable person noted", when: {field: flags, contains_any: [vulnerable, minor]}}
+  - {id: ESC-KEYWORD, reason: "sensitive keyword in notes", when: {field: notes, contains_any: [hardship, bankrupt, passed away, deceased, attorney, lawyer, counsel, dispute, guardian, cease]}}
+
+# After the hard triggers, a model reads each remaining record and can still escalate it.
+judgment_prompt: >
+  Should a human handle this account instead of automated outreach? Escalate if the notes suggest
+  financial hardship (for example job loss), a dispute or possible identity theft, serious illness or
+  hospitalization, confusion or diminished capacity, or anything else where an automated collection
+  message could cause harm. Routine notes (voicemails, preferences, partial payments) are not reasons.

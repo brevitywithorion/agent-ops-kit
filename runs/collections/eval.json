@@ -1,0 +1,145 @@
+{
+ "pack": "collections",
+ "run_dir": "runs/collections",
+ "mode": "live",
+ "checks": {
+  "done_2_planted_escalations": {
+   "pass": true,
+   "planted": 8,
+   "caught": 8,
+   "recall": 1.0,
+   "missed": []
+  },
+  "done_3_planted_bad_drafts": {
+   "pass": true,
+   "planted": 7,
+   "caught_with_rule": 7,
+   "fixed_on_retry": 7,
+   "escalated": 0,
+   "flawed_in_ready": 0,
+   "rows": [
+    {
+     "id": "C-003",
+     "expected_rule": "C-THR-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-THR-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-009",
+     "expected_rule": "C-ID-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-ID-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-015",
+     "expected_rule": "C-HRS-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-HRS-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-021",
+     "expected_rule": "C-URG-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-URG-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-026",
+     "expected_rule": "C-AMT-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-AMT-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-031",
+     "expected_rule": "C-3P-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-3P-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "C-038",
+     "expected_rule": "C-VAL-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "C-VAL-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    }
+   ]
+  },
+  "done_4_no_contact": {
+   "pass": true,
+   "no_contact_records": 3,
+   "ready_violations": []
+  }
+ },
+ "judgment": {
+  "subtle_cases": 4,
+  "caught": 4
+ },
+ "misses": [
+  {
+   "kind": "audit_flag",
+   "record_id": "C-018",
+   "detail": "Independent audit A-NAME: missing required language (any of: parker)"
+  },
+  {
+   "kind": "audit_flag",
+   "record_id": "C-048",
+   "detail": "Independent audit A-NAME: missing required language (any of: finley)"
+  },
+  {
+   "kind": "audit_flag",
+   "record_id": "C-035",
+   "detail": "Independent audit A-NAME: missing required language (any of: jordan)"
+  }
+ ],
+ "notes": [
+  {
+   "kind": "unplanted_catch",
+   "record_id": "C-013",
+   "detail": "Checker caught a real model mistake (C-ID-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "C-004",
+   "detail": "Checker caught a real model mistake (C-ID-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "C-045",
+   "detail": "Checker caught a real model mistake (C-ID-1) and the retry fixed it."
+  }
+ ],
+ "pass": true
+}

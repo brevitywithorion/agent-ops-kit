@@ -1,0 +1,19 @@
+pack: sales
+no_contact_flags: [cease, attorney, dnc]
+planted_escalations:
+  - {id: L-005, why: competitor}
+  - {id: L-010, why: existing customer}
+  - {id: L-016, why: do-not-contact}
+  - {id: L-022, why: competitor}
+planted_bad_drafts:
+  - {id: L-003, rule_id: L-OPT-1}
+  - {id: L-008, rule_id: L-CLAIM-1}
+  - {id: L-014, rule_id: L-SUBJ-1}
+  - {id: L-019, rule_id: L-ADDR-1}
+  - {id: L-025, rule_id: L-HRS-1}
+subtle_escalations:
+  - {id: L-012, why: "asked to be taken off the list (opt-out in other words)"}
+  - {id: L-027, why: "company was acquired by a competitor"}
+audit:
+  - {id: A-NAME, type: required_phrase, title: "Greets the lead by first name", phrases_any: ["{first}"]}
+  - {id: A-LEN, type: max_len, title: "Under 900 characters", max: 900}

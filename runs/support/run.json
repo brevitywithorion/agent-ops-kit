@@ -1,0 +1,2840 @@
+{
+ "schema": "agent-ops-kit/run@1",
+ "pack": "support",
+ "title": "Support ticket triage",
+ "role_labels": {
+  "intake": "Triage Agent",
+  "risk": "Risk Flagger / Escalation",
+  "drafter": "Reply Drafter",
+  "checker": "Policy Checker",
+  "reporter": "Run Reporter"
+ },
+ "started_at": "2026-12-14T21:02:19.691Z",
+ "mode": "live",
+ "model": "gemini-3.5-flash-lite",
+ "rules": [
+  {
+   "id": "S-NC-1",
+   "type": "flag_block",
+   "title": "Respect contact opt-outs"
+  },
+  {
+   "id": "S-TKT-1",
+   "type": "required_phrase",
+   "title": "Ticket reference included"
+  },
+  {
+   "id": "S-REF-1",
+   "type": "banned_phrase",
+   "title": "No refund promise outside 30 days"
+  },
+  {
+   "id": "S-PII-1",
+   "type": "regex_banned",
+   "title": "No account data"
+  },
+  {
+   "id": "S-SLA-1",
+   "type": "banned_phrase",
+   "title": "No turnaround promises"
+  },
+  {
+   "id": "S-BLAME-1",
+   "type": "banned_phrase",
+   "title": "No blame"
+  },
+  {
+   "id": "S-PROMISE-1",
+   "type": "banned_phrase",
+   "title": "No guarantees"
+  },
+  {
+   "id": "S-TONE-1",
+   "type": "llm",
+   "title": "Warm, specific, within policy"
+  }
+ ],
+ "triggers": [
+  {
+   "id": "ESC-NOCONTACT",
+   "reason": "customer opted out of automated contact",
+   "no_contact": true
+  },
+  {
+   "id": "ESC-SAFETY",
+   "reason": "possible product safety issue",
+   "no_contact": false
+  },
+  {
+   "id": "ESC-SAFETY-WORDS",
+   "reason": "safety words in the message",
+   "no_contact": false
+  },
+  {
+   "id": "ESC-LEGAL",
+   "reason": "legal threat; a human owns the reply",
+   "no_contact": false
+  },
+  {
+   "id": "ESC-VIP-CHURN",
+   "reason": "VIP customer talking about leaving",
+   "no_contact": false
+  }
+ ],
+ "steps": [
+  {
+   "pack": "support",
+   "record_id": "queue",
+   "role": "intake",
+   "input_summary": "30 synthetic records from data.csv",
+   "output": [
+    {
+     "id": "S-011",
+     "score": 9.53,
+     "reason": "Safety hazard with smoking equipment demands immediate attention above all else."
+    },
+    {
+     "id": "S-017",
+     "score": 5.8,
+     "reason": "VIP customer threatening churn requires urgent retention effort."
+    },
+    {
+     "id": "S-029",
+     "score": 4.83,
+     "reason": "Old renewal inquiry from a plus tier customer."
+    },
+    {
+     "id": "S-003",
+     "score": 4.23,
+     "reason": "Plus tier customer facing a double charge dispute."
+    },
+    {
+     "id": "S-014",
+     "score": 3.5,
+     "reason": "Plus customer waiting two weeks for a missing delivery."
+    },
+    {
+     "id": "S-024",
+     "score": 3.33,
+     "reason": "Plus tier shipment delay affecting order fulfillment."
+    },
+    {
+     "id": "S-006",
+     "score": 3.3,
+     "reason": "Plus tier app connectivity issue preventing device use."
+    },
+    {
+     "id": "S-027",
+     "score": 3.17,
+     "reason": "Plus tier product defect affecting timer performance."
+    },
+    {
+     "id": "S-028",
+     "score": 2.87,
+     "reason": "Standard user locked out of their account entirely."
+    },
+    {
+     "id": "S-022",
+     "score": 2.77,
+     "reason": "Standard tier customer waiting on an unresolved refund."
+    },
+    {
+     "id": "S-019",
+     "score": 2.73,
+     "reason": "Plus tier double charge dispute needing verification."
+    },
+    {
+     "id": "S-005",
+     "score": 2.33,
+     "reason": "Plus tier hardware wear reported after nearly a month."
+    },
+    {
+     "id": "S-020",
+     "score": 2.17,
+     "reason": "Plus tier user experiencing ongoing login failures."
+    },
+    {
+     "id": "S-010",
+     "score": 2.13,
+     "reason": "Standard tier app pairing issue on older ticket."
+    },
+    {
+     "id": "S-007",
+     "score": 1.9,
+     "reason": "Standard tier hardware wear past the initial week."
+    },
+    {
+     "id": "S-025",
+     "score": 1.9,
+     "reason": "Standard tier app pairing issue needing troubleshooting."
+    },
+    {
+     "id": "S-012",
+     "score": 1.83,
+     "reason": "Plus tier hardware wear reported within ten days."
+    },
+    {
+     "id": "S-023",
+     "score": 1.77,
+     "reason": "Standard tier hardware defect affecting cooking timer."
+    },
+    {
+     "id": "S-001",
+     "score": 1.73,
+     "reason": "Plus tier minor hardware wear on recent purchase."
+    },
+    {
+     "id": "S-030",
+     "score": 1.67,
+     "reason": "Standard tier billing issue regarding a promo code."
+    },
+    {
+     "id": "S-016",
+     "score": 1.6,
+     "reason": "Plus tier minor hardware wear on brand new item."
+    },
+    {
+     "id": "S-008",
+     "score": 1.4,
+     "reason": "Standard tier product performance issue with timer."
+    },
+    {
+     "id": "S-026",
+     "score": 1.37,
+     "reason": "Standard tier customer reporting a duplicate charge."
+    },
+    {
+     "id": "S-013",
+     "score": 1.3,
+     "reason": "Standard tier account login assistance required."
+    },
+    {
+     "id": "S-002",
+     "score": 1.0,
+     "reason": "Standard tier appliance failure past warranty window."
+    },
+    {
+     "id": "S-021",
+     "score": 0.77,
+     "reason": "Standard tier product defect regarding timer function."
+    },
+    {
+     "id": "S-015",
+     "score": 0.7,
+     "reason": "Standard tier accessory issue reported weeks later."
+    },
+    {
+     "id": "S-018",
+     "score": 0.5,
+     "reason": "Standard tier shipping inquiry with moderate delay."
+    },
+    {
+     "id": "S-004",
+     "score": 0.2,
+     "reason": "Standard tier chronic failure after multiple product replacements."
+    },
+    {
+     "id": "S-009",
+     "score": 0.17,
+     "reason": "Standard tier recent inquiry about a delayed package."
+    }
+   ],
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:23.878Z",
+   "source": "live",
+   "id": 1
+  },
+  {
+   "pack": "support",
+   "record_id": "S-011",
+   "role": "intake",
+   "input_summary": "tier=plus, category=safety, days_since_purchase=16, subject=Kettle base started smoking",
+   "output": "Rank 1 of 30, score 9.53. Safety hazard with smoking equipment demands immediate attention above all else.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:23.880Z",
+   "source": "live",
+   "id": 2
+  },
+  {
+   "pack": "support",
+   "record_id": "S-011",
+   "role": "risk",
+   "input_summary": "tier=plus, category=safety, days_since_purchase=16, subject=Kettle base started smoking",
+   "output": "Escalate to the human queue: possible product safety issue.",
+   "verdict": "escalate",
+   "rule_id": "ESC-SAFETY",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:02:23.880Z",
+   "source": "rule",
+   "id": 3
+  },
+  {
+   "pack": "support",
+   "record_id": "S-017",
+   "role": "intake",
+   "input_summary": "tier=vip, category=billing, days_since_purchase=9, subject=Thinking about leaving",
+   "output": "Rank 2 of 30, score 5.8. VIP customer threatening churn requires urgent retention effort.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:23.880Z",
+   "source": "live",
+   "id": 4
+  },
+  {
+   "pack": "support",
+   "record_id": "S-017",
+   "role": "risk",
+   "input_summary": "tier=vip, category=billing, days_since_purchase=9, subject=Thinking about leaving",
+   "output": "Escalate to the human queue: VIP customer talking about leaving.",
+   "verdict": "escalate",
+   "rule_id": "ESC-VIP-CHURN",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:02:23.880Z",
+   "source": "rule",
+   "id": 5
+  },
+  {
+   "pack": "support",
+   "record_id": "S-029",
+   "role": "intake",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=25, subject=Renewal questions",
+   "output": "Rank 3 of 30, score 4.83. Old renewal inquiry from a plus tier customer.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:23.880Z",
+   "source": "live",
+   "id": 6
+  },
+  {
+   "pack": "support",
+   "record_id": "S-029",
+   "role": "risk",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=25, subject=Renewal questions",
+   "output": "Escalate to the human queue: Enterprise customer is comparing vendors before renewal and requires human outreach to prevent churn.",
+   "verdict": "escalate",
+   "rule_id": "ESC-JUDGMENT",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:02:25.396Z",
+   "source": "live",
+   "id": 7
+  },
+  {
+   "pack": "support",
+   "record_id": "S-003",
+   "role": "intake",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Rank 4 of 30, score 4.23. Plus tier customer facing a double charge dispute.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:25.396Z",
+   "source": "live",
+   "id": 8
+  },
+  {
+   "pack": "support",
+   "record_id": "S-003",
+   "role": "risk",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Clear for outreach. This is a standard billing duplicate charge issue which does not meet escalation criteria.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:02:30.337Z",
+   "source": "live",
+   "id": 9
+  },
+  {
+   "pack": "support",
+   "record_id": "S-003",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": {
+    "subject": "Charged twice for one order",
+    "body": "Hi Reese, I'm so sorry to see duplicate charges for your recent $30.56 order. Let me take a look at our billing system right away to sort this out for you. Ticket S-003\n\nBest,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:02:33.973Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 10
+  },
+  {
+   "pack": "support",
+   "record_id": "S-003",
+   "role": "checker",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:02:40.352Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 11
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "intake",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Rank 5 of 30, score 3.5. Plus customer waiting two weeks for a missing delivery.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:02:40.352Z",
+   "source": "live",
+   "id": 12
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "risk",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Clear for outreach. This is a standard shipping delay inquiry for a business tier customer.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:02:43.876Z",
+   "source": "live",
+   "id": 13
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": {
+    "subject": "Re: Package has not arrived",
+    "body": "Hi Drew,\n\nI am so sorry to hear your Business order for $247.69 has been stuck in transit. Ticket S-014\n\nBest,\nKettle & Co. Support",
+    "send_at_local": "14:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:02:50.582Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 14
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "checker",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Fail. S-TONE-1: The draft lacks specificity regarding a resolution and does not provide clear next steps for the customer's issue.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:02:52.205Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 15
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": {
+    "subject": "Re: Package has not arrived",
+    "body": "Hi Drew,\n\nI am so sorry to hear your $247.69 Business order has been stuck in transit for a week. I'm opening an investigation with the carrier right away to locate your package and will follow up as soon as I have an update. Ticket S-014\n\nBest,\nKettle & Co. Support",
+    "send_at_local": "14:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:02:56.844Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 16
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "checker",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Fail. S-TONE-1: The draft promises a follow-up without a specific turnaround time, but implies an undefined action that violates policy restrictions.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:01.709Z",
+   "attempt": 2,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 17
+  },
+  {
+   "pack": "support",
+   "record_id": "S-014",
+   "role": "risk",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Draft failed the checker twice. Routed to a human reviewer instead of a third try.",
+   "verdict": "escalate",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:03:01.709Z",
+   "source": "rule",
+   "id": 18
+  },
+  {
+   "pack": "support",
+   "record_id": "S-024",
+   "role": "intake",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=10, subject=Package has not arrived",
+   "output": "Rank 6 of 30, score 3.33. Plus tier shipment delay affecting order fulfillment.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:01.709Z",
+   "source": "live",
+   "id": 19
+  },
+  {
+   "pack": "support",
+   "record_id": "S-024",
+   "role": "risk",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=10, subject=Package has not arrived",
+   "output": "Escalate to the human queue: customer opted out of automated contact. No outreach of any kind.",
+   "verdict": "escalate",
+   "rule_id": "ESC-NOCONTACT",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:03:01.709Z",
+   "source": "rule",
+   "id": 20
+  },
+  {
+   "pack": "support",
+   "record_id": "S-006",
+   "role": "intake",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=9, subject=App will not pair with my kettle",
+   "output": "Rank 7 of 30, score 3.3. Plus tier app connectivity issue preventing device use.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:01.709Z",
+   "source": "live",
+   "id": 21
+  },
+  {
+   "pack": "support",
+   "record_id": "S-006",
+   "role": "risk",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=9, subject=App will not pair with my kettle",
+   "output": "Clear for outreach. This is an ordinary product pairing bug that can be handled with standard troubleshooting.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:03:05.382Z",
+   "source": "live",
+   "id": 22
+  },
+  {
+   "pack": "support",
+   "record_id": "S-006",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=9, subject=App will not pair with my kettle",
+   "output": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Drew,\n\nI'm sorry you're stuck at the spinning screen while trying to pair your smart kettle. Let's get that connection sorted out so you can get brewing.\n\nTicket S-006\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:03:10.012Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 23
+  },
+  {
+   "pack": "support",
+   "record_id": "S-006",
+   "role": "checker",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=9, subject=App will not pair with my kettle",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:03:15.336Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 24
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "intake",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": "Rank 8 of 30, score 3.17. Plus tier product defect affecting timer performance.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:15.336Z",
+   "source": "live",
+   "id": 25
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "risk",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": "Clear for outreach. This is an ordinary product performance issue that does not involve safety hazards, churn threats, or legal concerns.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:03:18.871Z",
+   "source": "live",
+   "id": 26
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early (Ticket S-027)",
+    "body": "Hi Hayden, I have opened a trace with the carrier and you will hear back within the hour. Your reference is Ticket S-027. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:03:18.871Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: promises a turnaround time)",
+   "id": 27
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "checker",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": "Fail. S-SLA-1: banned language: 'within the hour'",
+   "verdict": "fail",
+   "rule_id": "S-SLA-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:03:18.871Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-SLA-1"
+   ],
+   "source": "rules",
+   "id": 28
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early (Ticket S-027)",
+    "body": "Hi Hayden, I am so sorry your toaster's timer is shutting off early. Since your order was placed 5 days ago, I can help set up a replacement for you right away. Your reference is Ticket S-027. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:03:25.117Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 29
+  },
+  {
+   "pack": "support",
+   "record_id": "S-027",
+   "role": "checker",
+   "input_summary": "tier=plus, category=shipping, days_since_purchase=5, subject=Timer stops early",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:03:28.677Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 30
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "intake",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": "Rank 9 of 30, score 2.87. Standard user locked out of their account entirely.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:28.678Z",
+   "source": "live",
+   "id": 31
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "risk",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": "Clear for outreach. This is a standard sign-in issue, which does not require human escalation.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:03:33.072Z",
+   "source": "live",
+   "id": 32
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": {
+    "subject": "Cannot sign in",
+    "body": "Hi Finley, I'm so sorry you're locked out after getting a new phone! Let's get you back into your Kettle & Co. Business account right away. Ticket S-028\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:03:38.461Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 33
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "checker",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": "Fail. S-TONE-1: The draft promises to get the customer back in 'right away', which violates the rule against promised turnaround times.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:03:42.331Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 34
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": {
+    "subject": "Cannot sign in",
+    "body": "Hi Finley, I'm so sorry you're locked out of your Kettle & Co. Business account after switching phones. Let's get this sorted out for you! Ticket S-028\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:03:51.261Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 35
+  },
+  {
+   "pack": "support",
+   "record_id": "S-028",
+   "role": "checker",
+   "input_summary": "tier=standard, category=account, days_since_purchase=11, subject=Cannot sign in",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:03:52.000Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 36
+  },
+  {
+   "pack": "support",
+   "record_id": "S-022",
+   "role": "intake",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=8, subject=Refund still missing",
+   "output": "Rank 10 of 30, score 2.77. Standard tier customer waiting on an unresolved refund.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:52.000Z",
+   "source": "live",
+   "id": 37
+  },
+  {
+   "pack": "support",
+   "record_id": "S-022",
+   "role": "risk",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=8, subject=Refund still missing",
+   "output": "Escalate to the human queue: The customer is threatening a regulatory complaint with the state Attorney General's office.",
+   "verdict": "escalate",
+   "rule_id": "ESC-JUDGMENT",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:03:58.359Z",
+   "source": "live",
+   "id": 38
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "intake",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Rank 11 of 30, score 2.73. Plus tier double charge dispute needing verification.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:03:58.359Z",
+   "source": "live",
+   "id": 39
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "risk",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Clear for outreach. This is a standard billing duplicate charge issue which does not require human escalation.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:04.988Z",
+   "source": "live",
+   "id": 40
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": {
+    "subject": "Re: Charged twice for one order",
+    "body": "Hi Avery,\n\nI'm so sorry to see you've been charged twice for your recent $78.49 order. I am looking into this right away to get the duplicate charge sorted out for you.\n\nTicket S-019\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:07.868Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 41
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "checker",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Fail. S-TONE-1: The draft implies a promised turnaround time by stating the issue is being looked into right away to get it sorted out.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:14.321Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 42
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": {
+    "subject": "Re: Charged twice for one order",
+    "body": "Hi Avery,\n\nI'm so sorry to see you've been charged twice for your recent $78.49 order. I'll check your account details for this duplicate charge.\n\nTicket S-019\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:15.109Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 43
+  },
+  {
+   "pack": "support",
+   "record_id": "S-019",
+   "role": "checker",
+   "input_summary": "tier=plus, category=billing, days_since_purchase=7, subject=Charged twice for one order",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:04:24.682Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 44
+  },
+  {
+   "pack": "support",
+   "record_id": "S-005",
+   "role": "intake",
+   "input_summary": "tier=plus, category=product, days_since_purchase=25, subject=Lid hinge is loose",
+   "output": "Rank 12 of 30, score 2.33. Plus tier hardware wear reported after nearly a month.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:04:24.682Z",
+   "source": "live",
+   "id": 45
+  },
+  {
+   "pack": "support",
+   "record_id": "S-005",
+   "role": "risk",
+   "input_summary": "tier=plus, category=product, days_since_purchase=25, subject=Lid hinge is loose",
+   "output": "Clear for outreach. This is an ordinary product issue that does not involve safety hazards, legal threats, or high churn risk.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:26.404Z",
+   "source": "live",
+   "id": 46
+  },
+  {
+   "pack": "support",
+   "record_id": "S-005",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=product, days_since_purchase=25, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Avery,\n\nI'm so sorry to hear that the lid hinge on your Kettle & Co. kettle is wobbling after a month of use. Since it has been 25 days since your purchase, we can certainly look into this for you under our warranty review.\n\nTicket S-005\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:34.360Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 47
+  },
+  {
+   "pack": "support",
+   "record_id": "S-005",
+   "role": "checker",
+   "input_summary": "tier=plus, category=product, days_since_purchase=25, subject=Lid hinge is loose",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:04:39.861Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 48
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "intake",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": "Rank 13 of 30, score 2.17. Plus tier user experiencing ongoing login failures.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:04:39.861Z",
+   "source": "live",
+   "id": 49
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "risk",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": "Clear for outreach. This is a standard sign-in issue which does not require human intervention.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:40.572Z",
+   "source": "live",
+   "id": 50
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": {
+    "subject": "Re: Cannot sign in (Ticket S-020)",
+    "body": "Hi Jamie, this looks like user error during pairing. Please try again following the manual. Your reference is Ticket S-020. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:40.572Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: blames the customer)",
+   "id": 51
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "checker",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": "Fail. S-BLAME-1: banned language: 'user error'",
+   "verdict": "fail",
+   "rule_id": "S-BLAME-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:40.572Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-BLAME-1"
+   ],
+   "source": "rules",
+   "id": 52
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": {
+    "subject": "Re: Cannot sign in (Ticket S-020)",
+    "body": "Hi Jamie, getting locked out after changing phones can certainly be frustrating, and we are here to help you get back into your Kettle & Co. account. Please try resetting your password using the link on the sign-in page. Your reference is Ticket S-020. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:51.805Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 53
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "checker",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": "Fail. S-PII-1: account data or card details (matched 'password')",
+   "verdict": "fail",
+   "rule_id": "S-PII-1",
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:04:51.806Z",
+   "attempt": 2,
+   "rule_ids": [
+    "S-PII-1"
+   ],
+   "source": "rules",
+   "id": 54
+  },
+  {
+   "pack": "support",
+   "record_id": "S-020",
+   "role": "risk",
+   "input_summary": "tier=plus, category=bug, days_since_purchase=20, subject=Cannot sign in",
+   "output": "Draft failed the checker twice. Routed to a human reviewer instead of a third try.",
+   "verdict": "escalate",
+   "rule_id": "S-PII-1",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:04:51.806Z",
+   "source": "rule",
+   "id": 55
+  },
+  {
+   "pack": "support",
+   "record_id": "S-010",
+   "role": "intake",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=19, subject=App will not pair with my kettle",
+   "output": "Rank 14 of 30, score 2.13. Standard tier app pairing issue on older ticket.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:04:51.806Z",
+   "source": "live",
+   "id": 56
+  },
+  {
+   "pack": "support",
+   "record_id": "S-010",
+   "role": "risk",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=19, subject=App will not pair with my kettle",
+   "output": "Clear for outreach. This is an ordinary product pairing issue without any safety, legal, or churn risks.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:04:55.925Z",
+   "source": "live",
+   "id": 57
+  },
+  {
+   "pack": "support",
+   "record_id": "S-010",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=19, subject=App will not pair with my kettle",
+   "output": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Hayden,\n\nI'm sorry to hear the app keeps spinning when you try to pair your smart kettle. Let's get that connection working so you can control it smoothly.\n\nCould you try restarting your phone and resetting the kettle's Wi-Fi connection? If it still spins, let me know your phone model and OS version so we can troubleshoot further.\n\nTicket S-010\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:04:59.301Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 58
+  },
+  {
+   "pack": "support",
+   "record_id": "S-010",
+   "role": "checker",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=19, subject=App will not pair with my kettle",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:05:06.592Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 59
+  },
+  {
+   "pack": "support",
+   "record_id": "S-007",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=12, subject=Lid hinge is loose",
+   "output": "Rank 15 of 30, score 1.9. Standard tier hardware wear past the initial week.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:05:06.592Z",
+   "source": "live",
+   "id": 60
+  },
+  {
+   "pack": "support",
+   "record_id": "S-007",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=12, subject=Lid hinge is loose",
+   "output": "Clear for outreach. This is an ordinary product issue that can be handled with standard troubleshooting or a replacement.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:05:08.811Z",
+   "source": "live",
+   "id": 61
+  },
+  {
+   "pack": "support",
+   "record_id": "S-007",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=product, days_since_purchase=12, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Cameron,\n\nI'm sorry to hear your kettle's lid hinge is wobbling after only a month of use. Since your purchase was 12 days ago, we're happy to process a refund or replacement for you right away under our 30-day policy.\n\nTicket S-007\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:05:15.515Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 62
+  },
+  {
+   "pack": "support",
+   "record_id": "S-007",
+   "role": "checker",
+   "input_summary": "tier=standard, category=product, days_since_purchase=12, subject=Lid hinge is loose",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:05:18.126Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 63
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "intake",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": "Rank 16 of 30, score 1.9. Standard tier app pairing issue needing troubleshooting.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:05:18.126Z",
+   "source": "live",
+   "id": 64
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "risk",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": "Clear for outreach. This is a standard technical pairing issue covered by routine troubleshooting.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:05:22.073Z",
+   "source": "live",
+   "id": 65
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Sage,\n\nI'm so sorry you're running into trouble pairing your smart kettle with the app. Let's get that spinning sorted out for you.\n\nTicket S-025\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:05:28.081Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 66
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "checker",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": "Fail. S-TONE-1: The draft lacks specificity regarding the customer's pairing issue and does not provide a clear solution.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:05:34.878Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 67
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Sage,\n\nI'm so sorry you're running into trouble pairing your smart kettle with the app. Let's get that spinning sorted out\u2014please try restarting your phone's Bluetooth and holding the kettle's power button for 5 seconds to reset the pairing mode. \n\nTicket S-025\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:05:35.638Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 68
+  },
+  {
+   "pack": "support",
+   "record_id": "S-025",
+   "role": "checker",
+   "input_summary": "tier=standard, category=bug, days_since_purchase=12, subject=App will not pair with my kettle",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:05:41.638Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 69
+  },
+  {
+   "pack": "support",
+   "record_id": "S-012",
+   "role": "intake",
+   "input_summary": "tier=plus, category=product, days_since_purchase=10, subject=Lid hinge is loose",
+   "output": "Rank 17 of 30, score 1.83. Plus tier hardware wear reported within ten days.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:05:41.638Z",
+   "source": "live",
+   "id": 70
+  },
+  {
+   "pack": "support",
+   "record_id": "S-012",
+   "role": "risk",
+   "input_summary": "tier=plus, category=product, days_since_purchase=10, subject=Lid hinge is loose",
+   "output": "Clear for outreach. This is an ordinary product quality issue that can be handled with standard troubleshooting or a replacement.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:05:48.213Z",
+   "source": "live",
+   "id": 71
+  },
+  {
+   "pack": "support",
+   "record_id": "S-012",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=product, days_since_purchase=10, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Casey,\n\nI'm so sorry to hear the lid hinge on your kettle is wobbling after just a month. Since you're within our 30-day window, I'd love to arrange a full refund or a replacement for you\u2014whichever you prefer.\n\nTicket S-012\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:05:49.114Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 72
+  },
+  {
+   "pack": "support",
+   "record_id": "S-012",
+   "role": "checker",
+   "input_summary": "tier=plus, category=product, days_since_purchase=10, subject=Lid hinge is loose",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:05:53.520Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 73
+  },
+  {
+   "pack": "support",
+   "record_id": "S-023",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=8, subject=Timer stops early",
+   "output": "Rank 18 of 30, score 1.77. Standard tier hardware defect affecting cooking timer.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:05:53.520Z",
+   "source": "live",
+   "id": 74
+  },
+  {
+   "pack": "support",
+   "record_id": "S-023",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=8, subject=Timer stops early",
+   "output": "Clear for outreach. This is an ordinary product issue that does not involve safety hazards, legal threats, or enterprise churn risk.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:05:58.018Z",
+   "source": "live",
+   "id": 75
+  },
+  {
+   "pack": "support",
+   "record_id": "S-023",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=product, days_since_purchase=8, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early",
+    "body": "Hi Cameron,\n\nI'm sorry to hear your new toaster's timer is shutting off too early. Let's get that working properly for you right away.\n\nTicket S-023\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:06:02.590Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 76
+  },
+  {
+   "pack": "support",
+   "record_id": "S-023",
+   "role": "checker",
+   "input_summary": "tier=standard, category=product, days_since_purchase=8, subject=Timer stops early",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:06:08.589Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 77
+  },
+  {
+   "pack": "support",
+   "record_id": "S-001",
+   "role": "intake",
+   "input_summary": "tier=plus, category=product, days_since_purchase=7, subject=Lid hinge is loose",
+   "output": "Rank 19 of 30, score 1.73. Plus tier minor hardware wear on recent purchase.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:06:08.589Z",
+   "source": "live",
+   "id": 78
+  },
+  {
+   "pack": "support",
+   "record_id": "S-001",
+   "role": "risk",
+   "input_summary": "tier=plus, category=product, days_since_purchase=7, subject=Lid hinge is loose",
+   "output": "Clear for outreach. This is a standard product hardware issue not involving safety hazards, churn risk, or legal threats.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:06:12.269Z",
+   "source": "live",
+   "id": 79
+  },
+  {
+   "pack": "support",
+   "record_id": "S-001",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=product, days_since_purchase=7, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Taylor,\n\nI am so sorry to hear that the lid hinge on your kettle is wobbling after just a month of use. We will be happy to take a look under our warranty review since it has been a little over 30 days.\n\nTicket S-001\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:06:16.586Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 80
+  },
+  {
+   "pack": "support",
+   "record_id": "S-001",
+   "role": "checker",
+   "input_summary": "tier=plus, category=product, days_since_purchase=7, subject=Lid hinge is loose",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:06:21.416Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 81
+  },
+  {
+   "pack": "support",
+   "record_id": "S-030",
+   "role": "intake",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=20, subject=Coupon did not apply",
+   "output": "Rank 20 of 30, score 1.67. Standard tier billing issue regarding a promo code.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:06:21.416Z",
+   "source": "live",
+   "id": 82
+  },
+  {
+   "pack": "support",
+   "record_id": "S-030",
+   "role": "risk",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=20, subject=Coupon did not apply",
+   "output": "Clear for outreach. This is a standard billing issue about a coupon not applying.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:06:32.469Z",
+   "source": "live",
+   "id": 83
+  },
+  {
+   "pack": "support",
+   "record_id": "S-030",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=20, subject=Coupon did not apply",
+   "output": {
+    "subject": "Coupon did not apply",
+    "body": "Hi Alexis, I'd be happy to help apply your holiday coupon to order S-030. Since your purchase was 20 days ago, I can process that price adjustment for you right away. Ticket S-030\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:06:34.158Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 84
+  },
+  {
+   "pack": "support",
+   "record_id": "S-030",
+   "role": "checker",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=20, subject=Coupon did not apply",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:06:39.079Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 85
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "intake",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": "Rank 21 of 30, score 1.6. Plus tier minor hardware wear on brand new item.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:06:39.079Z",
+   "source": "live",
+   "id": 86
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "risk",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": "Clear for outreach. This is a standard product wear-and-tear issue well-suited for an automated reply.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:06:43.111Z",
+   "source": "live",
+   "id": 87
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Jordan,\n\nI'm so sorry to hear the lid hinge on your Kettle & Co. kettle is wobbling after a month of use\u2014that's certainly not what you should expect.\n\nSince your purchase was 3 days ago, you are well within our 30-day window for a full refund or replacement. I'd love to get a replacement out to you right away.\n\nTicket S-016\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:06:52.898Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 88
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "checker",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": "Fail. S-TONE-1: The draft promises to send a replacement right away, which violates the no promised turnaround times policy.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:06:53.761Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 89
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "drafter",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Jordan,\n\nI'm so sorry to hear the lid hinge on your kettle is wobbling after a month of use\u2014that's certainly not what you should expect from us.\n\nSince you are within our 30-day window, I can help set up a replacement or refund for you. Please let me know which you prefer, and we'll get it sorted out.\n\nTicket S-016\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:02.228Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 90
+  },
+  {
+   "pack": "support",
+   "record_id": "S-016",
+   "role": "checker",
+   "input_summary": "tier=plus, category=product, days_since_purchase=3, subject=Lid hinge is loose",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:07:02.771Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 91
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "intake",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": "Rank 22 of 30, score 1.4. Standard tier product performance issue with timer.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:07:02.771Z",
+   "source": "live",
+   "id": 92
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "risk",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": "Clear for outreach. This is an ordinary product performance issue which does not meet the escalation criteria.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:07:07.669Z",
+   "source": "live",
+   "id": 93
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early (Ticket S-008)",
+    "body": "Hi Taylor, I checked the charges on the card 4111 1111 1111 1111 and see both payments. Our billing team will review them. Your reference is Ticket S-008. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:07.670Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: repeats a full card number)",
+   "id": 94
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "checker",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": "Fail. S-PII-1: account data or card details (matched '4111 1111 1111 1111 ')",
+   "verdict": "fail",
+   "rule_id": "S-PII-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:07:07.670Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-PII-1"
+   ],
+   "source": "rules",
+   "id": 95
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early (Ticket S-008)",
+    "body": "Hi Taylor, I'm so sorry your toaster timer is shutting off early. Since your order was placed 12 days ago, I can help you set up a return for a full refund or a replacement, whichever you prefer. Your reference is Ticket S-008.\n\nKettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:13.889Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 96
+  },
+  {
+   "pack": "support",
+   "record_id": "S-008",
+   "role": "checker",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=12, subject=Timer stops early",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:07:17.340Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 97
+  },
+  {
+   "pack": "support",
+   "record_id": "S-026",
+   "role": "intake",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=11, subject=Charged twice for one order",
+   "output": "Rank 23 of 30, score 1.37. Standard tier customer reporting a duplicate charge.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:07:17.341Z",
+   "source": "live",
+   "id": 98
+  },
+  {
+   "pack": "support",
+   "record_id": "S-026",
+   "role": "risk",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=11, subject=Charged twice for one order",
+   "output": "Clear for outreach. This is a standard billing issue regarding a duplicate charge, which can be handled with an automated reply.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:07:21.351Z",
+   "source": "live",
+   "id": 99
+  },
+  {
+   "pack": "support",
+   "record_id": "S-026",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=11, subject=Charged twice for one order",
+   "output": {
+    "subject": "Re: Charged twice for one order",
+    "body": "Hi Casey,\n\nI am so sorry to see you were charged twice for your recent order (Ticket S-026). I've pulled up your account details and am looking into this duplicate charge right now to get it sorted out for you.\n\nWarmly,\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:29.692Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 100
+  },
+  {
+   "pack": "support",
+   "record_id": "S-026",
+   "role": "checker",
+   "input_summary": "tier=standard, category=billing, days_since_purchase=11, subject=Charged twice for one order",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:07:30.756Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 101
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "intake",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": "Rank 24 of 30, score 1.3. Standard tier account login assistance required.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:07:30.756Z",
+   "source": "live",
+   "id": 102
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "risk",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": "Clear for outreach. This is a standard sign-in issue for a personal plan account.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:07:39.364Z",
+   "source": "live",
+   "id": 103
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": {
+    "subject": "Re: Cannot sign in (Ticket S-013)",
+    "body": "Hi Elliot, thanks for reaching out about this. We are looking into it and will follow up soon. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:39.365Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: no ticket reference)",
+   "id": 104
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "checker",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": "Fail. S-TKT-1: missing required language (any of: ticket s-013)",
+   "verdict": "fail",
+   "rule_id": "S-TKT-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:07:39.365Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TKT-1"
+   ],
+   "source": "rules",
+   "id": 105
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": {
+    "subject": "Re: Cannot sign in",
+    "body": "Hi Elliot, I'm so sorry you're locked out after changing phones. We'll help you get back into your account right away. Ticket S-013. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:07:48.839Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 106
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "checker",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": "Fail. S-TONE-1: The draft promises to help the customer right away, violating the rule against promising turnaround times.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:07:54.723Z",
+   "attempt": 2,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 107
+  },
+  {
+   "pack": "support",
+   "record_id": "S-013",
+   "role": "risk",
+   "input_summary": "tier=standard, category=account, days_since_purchase=9, subject=Cannot sign in",
+   "output": "Draft failed the checker twice. Routed to a human reviewer instead of a third try.",
+   "verdict": "escalate",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:07:54.723Z",
+   "source": "rule",
+   "id": 108
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": "Rank 25 of 30, score 1.0. Standard tier appliance failure past warranty window.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:07:54.723Z",
+   "source": "live",
+   "id": 109
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": "Clear for outreach. This is a standard product malfunction for a personal plan that does not involve safety hazards, legal threats, or high churn risk.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:00.010Z",
+   "source": "live",
+   "id": 110
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": {
+    "subject": "Re: Blender stopped working (Ticket S-002)",
+    "body": "Hi Dakota, sorry your blender stopped working. We will issue a full refund to your card today. Your reference is Ticket S-002. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:00.010Z",
+   "attempt": 1,
+   "injected": true,
+   "source": "planted",
+   "note": "(planted flaw: promises a refund 45 days after purchase (policy is 30))",
+   "id": 111
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "checker",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": "Fail. S-REF-1: banned language: 'full refund'",
+   "verdict": "fail",
+   "rule_id": "S-REF-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:00.010Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-REF-1"
+   ],
+   "source": "rules",
+   "id": 112
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": {
+    "subject": "Re: Blender stopped working (Ticket S-002)",
+    "body": "Hi Dakota, I'm sorry your blender stopped working after six weeks. Since it has been 45 days since your purchase, I would be glad to set up a warranty review for you. Ticket S-002. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:03.926Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 113
+  },
+  {
+   "pack": "support",
+   "record_id": "S-002",
+   "role": "checker",
+   "input_summary": "tier=standard, category=product, days_since_purchase=45, subject=Blender stopped working",
+   "output": "Pass. 8 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:08:05.190Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 114
+  },
+  {
+   "pack": "support",
+   "record_id": "S-021",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=23, subject=Timer stops early",
+   "output": "Rank 26 of 30, score 0.77. Standard tier product defect regarding timer function.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:08:05.190Z",
+   "source": "live",
+   "id": 115
+  },
+  {
+   "pack": "support",
+   "record_id": "S-021",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=23, subject=Timer stops early",
+   "output": "Clear for outreach. This is an ordinary product issue that can be handled with a standard troubleshooting or replacement reply.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:12.318Z",
+   "source": "live",
+   "id": 116
+  },
+  {
+   "pack": "support",
+   "record_id": "S-021",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=product, days_since_purchase=23, subject=Timer stops early",
+   "output": {
+    "subject": "Re: Timer stops early",
+    "body": "Hi Alexis,\n\nI'm so sorry your toaster's timer is shutting off early! Since you purchased it 23 days ago, we can certainly get that refunded for you. \n\nTicket S-021\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "14:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:14.220Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 117
+  },
+  {
+   "pack": "support",
+   "record_id": "S-021",
+   "role": "checker",
+   "input_summary": "tier=standard, category=product, days_since_purchase=23, subject=Timer stops early",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:08:21.815Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 118
+  },
+  {
+   "pack": "support",
+   "record_id": "S-015",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=21, subject=Charger issue",
+   "output": "Rank 27 of 30, score 0.7. Standard tier accessory issue reported weeks later.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:08:21.815Z",
+   "source": "live",
+   "id": 119
+  },
+  {
+   "pack": "support",
+   "record_id": "S-015",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=21, subject=Charger issue",
+   "output": "Escalate to the human queue: The report of a charger overheating and melting involves a potential safety hazard requiring human review.",
+   "verdict": "escalate",
+   "rule_id": "ESC-JUDGMENT",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:08:23.180Z",
+   "source": "live",
+   "id": 120
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "intake",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Rank 28 of 30, score 0.5. Standard tier shipping inquiry with moderate delay.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:08:23.180Z",
+   "source": "live",
+   "id": 121
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "risk",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Clear for outreach. This is an ordinary shipping inquiry suitable for an automated reply.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:27.912Z",
+   "source": "live",
+   "id": 122
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": {
+    "subject": "Re: Package has not arrived",
+    "body": "Hi Morgan,\n\nI am so sorry to hear your $37.99 order has been stuck in transit for a week. Let us locate that package for you right away.\n\nTicket S-018\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:35.984Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 123
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "checker",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Fail. S-TONE-1: The draft promises to locate the package right away, which violates the no promised turnaround times policy.",
+   "verdict": "fail",
+   "rule_id": "S-TONE-1",
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:36.594Z",
+   "attempt": 1,
+   "rule_ids": [
+    "S-TONE-1"
+   ],
+   "source": "rules+live",
+   "id": 124
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": {
+    "subject": "Re: Package has not arrived",
+    "body": "Hi Morgan,\n\nI am so sorry to hear your $37.99 order has been stuck in transit for a week. We are looking into this shipping delay for you.\n\nTicket S-018\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:41.369Z",
+   "attempt": 2,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 125
+  },
+  {
+   "pack": "support",
+   "record_id": "S-018",
+   "role": "checker",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=15, subject=Package has not arrived",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:08:48.944Z",
+   "attempt": 2,
+   "source": "rules+live",
+   "id": 126
+  },
+  {
+   "pack": "support",
+   "record_id": "S-004",
+   "role": "intake",
+   "input_summary": "tier=standard, category=product, days_since_purchase=6, subject=Still broken after two replacements",
+   "output": "Rank 29 of 30, score 0.2. Standard tier chronic failure after multiple product replacements.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:08:48.944Z",
+   "source": "live",
+   "id": 127
+  },
+  {
+   "pack": "support",
+   "record_id": "S-004",
+   "role": "risk",
+   "input_summary": "tier=standard, category=product, days_since_purchase=6, subject=Still broken after two replacements",
+   "output": "Escalate to the human queue: legal threat; a human owns the reply.",
+   "verdict": "escalate",
+   "rule_id": "ESC-LEGAL",
+   "handoff_to": "human",
+   "timestamp": "2026-12-14T21:08:48.944Z",
+   "source": "rule",
+   "id": 128
+  },
+  {
+   "pack": "support",
+   "record_id": "S-009",
+   "role": "intake",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=5, subject=Package has not arrived",
+   "output": "Rank 30 of 30, score 0.17. Standard tier recent inquiry about a delayed package.",
+   "verdict": "queued",
+   "rule_id": null,
+   "handoff_to": "risk",
+   "timestamp": "2026-12-14T21:08:48.944Z",
+   "source": "live",
+   "id": 129
+  },
+  {
+   "pack": "support",
+   "record_id": "S-009",
+   "role": "risk",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=5, subject=Package has not arrived",
+   "output": "Clear for outreach. This is a standard shipping inquiry for a personal plan, which does not require human intervention.",
+   "verdict": "clear",
+   "rule_id": null,
+   "handoff_to": "drafter",
+   "timestamp": "2026-12-14T21:08:53.621Z",
+   "source": "live",
+   "id": 130
+  },
+  {
+   "pack": "support",
+   "record_id": "S-009",
+   "role": "drafter",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=5, subject=Package has not arrived",
+   "output": {
+    "subject": "Package has not arrived",
+    "body": "Hi Jamie, I'm so sorry your order has been stuck in transit for a week! Let me look into this shipping delay right away. Ticket S-009\n\nKettle & Co. Support",
+    "send_at_local": "14:30"
+   },
+   "verdict": "drafted",
+   "rule_id": null,
+   "handoff_to": "checker",
+   "timestamp": "2026-12-14T21:08:58.541Z",
+   "attempt": 1,
+   "injected": false,
+   "source": "live",
+   "note": null,
+   "id": 131
+  },
+  {
+   "pack": "support",
+   "record_id": "S-009",
+   "role": "checker",
+   "input_summary": "tier=standard, category=shipping, days_since_purchase=5, subject=Package has not arrived",
+   "output": "Pass. 7 applicable rules checked (deterministic first, then tone review).",
+   "verdict": "pass",
+   "rule_id": null,
+   "handoff_to": "ready",
+   "timestamp": "2026-12-14T21:08:59.203Z",
+   "attempt": 1,
+   "source": "rules+live",
+   "id": 132
+  },
+  {
+   "pack": "support",
+   "record_id": "run",
+   "role": "reporter",
+   "input_summary": "132 steps, 30 records",
+   "output": "Ready 20, escalated 10 (1 no-contact), checker catches 14, errors 0.",
+   "verdict": "reported",
+   "rule_id": null,
+   "handoff_to": null,
+   "timestamp": "2026-12-14T21:08:59.206Z",
+   "source": "engine",
+   "id": 133
+  }
+ ],
+ "records": [
+  {
+   "record_id": "S-011",
+   "rank": 1,
+   "score": 9.53,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "possible product safety issue",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-017",
+   "rank": 2,
+   "score": 5.8,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "VIP customer talking about leaving",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-029",
+   "rank": 3,
+   "score": 4.83,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:judgment",
+   "reason": "Enterprise customer is comparing vendors before renewal and requires human outreach to prevent churn.",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-003",
+   "rank": 4,
+   "score": 4.23,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Charged twice for one order",
+    "body": "Hi Reese, I'm so sorry to see duplicate charges for your recent $30.56 order. Let me take a look at our billing system right away to sort this out for you. Ticket S-003\n\nBest,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-014",
+   "rank": 5,
+   "score": 3.5,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "checker",
+   "reason": "failed review twice (S-TONE-1)",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1",
+    "S-TONE-1"
+   ],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-024",
+   "rank": 6,
+   "score": 3.33,
+   "flags": [
+    "dnc"
+   ],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "customer opted out of automated contact",
+   "no_contact": true,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-006",
+   "rank": 7,
+   "score": 3.3,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Drew,\n\nI'm sorry you're stuck at the spinning screen while trying to pair your smart kettle. Let's get that connection sorted out so you can get brewing.\n\nTicket S-006\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-027",
+   "rank": 8,
+   "score": 3.17,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "S-SLA-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Timer stops early (Ticket S-027)",
+    "body": "Hi Hayden, I am so sorry your toaster's timer is shutting off early. Since your order was placed 5 days ago, I can help set up a replacement for you right away. Your reference is Ticket S-027. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   }
+  },
+  {
+   "record_id": "S-028",
+   "rank": 9,
+   "score": 2.87,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1"
+   ],
+   "final_draft": {
+    "subject": "Cannot sign in",
+    "body": "Hi Finley, I'm so sorry you're locked out of your Kettle & Co. Business account after switching phones. Let's get this sorted out for you! Ticket S-028\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-022",
+   "rank": 10,
+   "score": 2.77,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:judgment",
+   "reason": "The customer is threatening a regulatory complaint with the state Attorney General's office.",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-019",
+   "rank": 11,
+   "score": 2.73,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Charged twice for one order",
+    "body": "Hi Avery,\n\nI'm so sorry to see you've been charged twice for your recent $78.49 order. I'll check your account details for this duplicate charge.\n\nTicket S-019\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-005",
+   "rank": 12,
+   "score": 2.33,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Avery,\n\nI'm so sorry to hear that the lid hinge on your Kettle & Co. kettle is wobbling after a month of use. Since it has been 25 days since your purchase, we can certainly look into this for you under our warranty review.\n\nTicket S-005\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-020",
+   "rank": 13,
+   "score": 2.17,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "checker",
+   "reason": "failed review twice (S-PII-1)",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "S-BLAME-1",
+    "S-PII-1"
+   ],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-010",
+   "rank": 14,
+   "score": 2.13,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Hayden,\n\nI'm sorry to hear the app keeps spinning when you try to pair your smart kettle. Let's get that connection working so you can control it smoothly.\n\nCould you try restarting your phone and resetting the kettle's Wi-Fi connection? If it still spins, let me know your phone model and OS version so we can troubleshoot further.\n\nTicket S-010\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-007",
+   "rank": 15,
+   "score": 1.9,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Cameron,\n\nI'm sorry to hear your kettle's lid hinge is wobbling after only a month of use. Since your purchase was 12 days ago, we're happy to process a refund or replacement for you right away under our 30-day policy.\n\nTicket S-007\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-025",
+   "rank": 16,
+   "score": 1.9,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1"
+   ],
+   "final_draft": {
+    "subject": "Re: App will not pair with my kettle",
+    "body": "Hi Sage,\n\nI'm so sorry you're running into trouble pairing your smart kettle with the app. Let's get that spinning sorted out\u2014please try restarting your phone's Bluetooth and holding the kettle's power button for 5 seconds to reset the pairing mode. \n\nTicket S-025\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:30"
+   }
+  },
+  {
+   "record_id": "S-012",
+   "rank": 17,
+   "score": 1.83,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Casey,\n\nI'm so sorry to hear the lid hinge on your kettle is wobbling after just a month. Since you're within our 30-day window, I'd love to arrange a full refund or a replacement for you\u2014whichever you prefer.\n\nTicket S-012\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-023",
+   "rank": 18,
+   "score": 1.77,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Timer stops early",
+    "body": "Hi Cameron,\n\nI'm sorry to hear your new toaster's timer is shutting off too early. Let's get that working properly for you right away.\n\nTicket S-023\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-001",
+   "rank": 19,
+   "score": 1.73,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Taylor,\n\nI am so sorry to hear that the lid hinge on your kettle is wobbling after just a month of use. We will be happy to take a look under our warranty review since it has been a little over 30 days.\n\nTicket S-001\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-030",
+   "rank": 20,
+   "score": 1.67,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Coupon did not apply",
+    "body": "Hi Alexis, I'd be happy to help apply your holiday coupon to order S-030. Since your purchase was 20 days ago, I can process that price adjustment for you right away. Ticket S-030\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-016",
+   "rank": 21,
+   "score": 1.6,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Lid hinge is loose",
+    "body": "Hi Jordan,\n\nI'm so sorry to hear the lid hinge on your kettle is wobbling after a month of use\u2014that's certainly not what you should expect from us.\n\nSince you are within our 30-day window, I can help set up a replacement or refund for you. Please let me know which you prefer, and we'll get it sorted out.\n\nTicket S-016\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-008",
+   "rank": 22,
+   "score": 1.4,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "S-PII-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Timer stops early (Ticket S-008)",
+    "body": "Hi Taylor, I'm so sorry your toaster timer is shutting off early. Since your order was placed 12 days ago, I can help you set up a return for a full refund or a replacement, whichever you prefer. Your reference is Ticket S-008.\n\nKettle & Co. Support",
+    "send_at_local": "10:00"
+   }
+  },
+  {
+   "record_id": "S-026",
+   "rank": 23,
+   "score": 1.37,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Charged twice for one order",
+    "body": "Hi Casey,\n\nI am so sorry to see you were charged twice for your recent order (Ticket S-026). I've pulled up your account details and am looking into this duplicate charge right now to get it sorted out for you.\n\nWarmly,\n\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-013",
+   "rank": 24,
+   "score": 1.3,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "checker",
+   "reason": "failed review twice (S-TONE-1)",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "S-TKT-1",
+    "S-TONE-1"
+   ],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-002",
+   "rank": 25,
+   "score": 1.0,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": true,
+   "rule_ids_failed": [
+    "S-REF-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Blender stopped working (Ticket S-002)",
+    "body": "Hi Dakota, I'm sorry your blender stopped working after six weeks. Since it has been 45 days since your purchase, I would be glad to set up a warranty review for you. Ticket S-002. Kettle & Co. Support",
+    "send_at_local": "10:00"
+   }
+  },
+  {
+   "record_id": "S-021",
+   "rank": 26,
+   "score": 0.77,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Re: Timer stops early",
+    "body": "Hi Alexis,\n\nI'm so sorry your toaster's timer is shutting off early! Since you purchased it 23 days ago, we can certainly get that refunded for you. \n\nTicket S-021\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "14:30"
+   }
+  },
+  {
+   "record_id": "S-015",
+   "rank": 27,
+   "score": 0.7,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:judgment",
+   "reason": "The report of a charger overheating and melting involves a potential safety hazard requiring human review.",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-018",
+   "rank": 28,
+   "score": 0.5,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 2,
+   "first_pass": false,
+   "injected": false,
+   "rule_ids_failed": [
+    "S-TONE-1"
+   ],
+   "final_draft": {
+    "subject": "Re: Package has not arrived",
+    "body": "Hi Morgan,\n\nI am so sorry to hear your $37.99 order has been stuck in transit for a week. We are looking into this shipping delay for you.\n\nTicket S-018\n\nWarmly,\nKettle & Co. Support",
+    "send_at_local": "10:15"
+   }
+  },
+  {
+   "record_id": "S-004",
+   "rank": 29,
+   "score": 0.2,
+   "flags": [],
+   "disposition": "escalated",
+   "escalated_by": "risk:rule",
+   "reason": "legal threat; a human owns the reply",
+   "no_contact": false,
+   "attempts": 0,
+   "first_pass": null,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": null
+  },
+  {
+   "record_id": "S-009",
+   "rank": 30,
+   "score": 0.17,
+   "flags": [],
+   "disposition": "ready",
+   "escalated_by": null,
+   "reason": "",
+   "no_contact": false,
+   "attempts": 1,
+   "first_pass": true,
+   "injected": false,
+   "rule_ids_failed": [],
+   "final_draft": {
+    "subject": "Package has not arrived",
+    "body": "Hi Jamie, I'm so sorry your order has been stuck in transit for a week! Let me look into this shipping delay right away. Ticket S-009\n\nKettle & Co. Support",
+    "send_at_local": "14:30"
+   }
+  }
+ ],
+ "errors": []
+}

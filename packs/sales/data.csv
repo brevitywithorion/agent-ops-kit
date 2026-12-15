@@ -1,0 +1,31 @@
+id,name,title,company,industry,employees,region,timezone,channel,contact,source,flags,notes
+L-001,Kendall Y.,IT Manager,Lakeside Mechanical,retail,40,Northeast,America/Los_Angeles,email,kendall.y201@example.com,list_purchase,,Visited the pricing page twice.
+L-002,Alexis R.,Office Manager,Harbor Builders,professional services,8,Northeast,America/Phoenix,email,alexis.r202@example.com,referral,,Met at a regional trade show.
+L-003,Dakota B.,Owner,Meadow Logistics,retail,14,West,America/Chicago,email,dakota.b203@example.com,demo_request,,
+L-004,Alexis C.,Controller,Northfield Fabrication,nonprofit,120,Northeast,America/Denver,email,alexis.c204@example.com,trade_show,,Downloaded the late-payments guide.
+L-005,Finley U.,Operations Manager,Quillstack,manufacturing,240,South,America/Los_Angeles,email,finley.u205@example.com,demo_request,,Met at a regional trade show.
+L-006,Drew T.,Operations Manager,Bluestone Design Group,construction,2400,South,America/Chicago,email,drew.t206@example.com,demo_request,,Met at a regional trade show.
+L-007,Skyler X.,Finance Director,Harbor Supply Co.,nonprofit,60,Northeast,America/Chicago,email,skyler.x207@example.com,demo_request,,Downloaded the late-payments guide.
+L-008,Jamie F.,Office Manager,Harbor Wholesale,professional services,900,Midwest,America/Phoenix,email,jamie.f208@example.com,webinar,,
+L-009,Kendall L.,Operations Manager,Copper Design Group,construction,900,Northeast,America/Denver,email,kendall.l209@example.com,trade_show,,
+L-010,Rowan U.,Finance Director,Northfield Partners,retail,60,Northeast,America/Chicago,email,rowan.u210@example.com,trade_show,existing_customer,Already on the Ledgerline Starter plan.
+L-011,Riley N.,Operations Manager,Pinecrest Builders,wholesale,25,West,America/Denver,email,riley.n211@example.com,referral,,
+L-012,Hayden U.,Finance Director,Summit Partners,hospitality,25,West,America/Chicago,email,hayden.u212@example.com,trade_show,,Replied to an old newsletter: please take me off your list.
+L-013,Hayden N.,Marketing Lead,Westgate Wholesale,hospitality,120,West,America/Los_Angeles,email,hayden.n213@example.com,trade_show,,Downloaded the late-payments guide.
+L-014,Quinn G.,CFO,Redwood Partners,manufacturing,240,West,America/Chicago,email,quinn.g214@example.com,list_purchase,,
+L-015,Reese H.,CFO,Lakeside Builders,nonprofit,25,South,America/New_York,email,reese.h215@example.com,referral,,
+L-016,Logan G.,CFO,Redwood Design Group,hospitality,120,South,America/Chicago,email,logan.g216@example.com,webinar,dnc,Asked to be removed from all marketing last spring.
+L-017,Jamie M.,Owner,Pinecrest Wholesale,professional services,240,Midwest,America/Phoenix,email,jamie.m217@example.com,trade_show,,Met at a regional trade show.
+L-018,Casey O.,Marketing Lead,Cedar Fabrication,construction,120,South,America/New_York,email,casey.o218@example.com,list_purchase,,Met at a regional trade show.
+L-019,Jamie G.,Office Manager,Pinecrest Logistics,professional services,14,Midwest,America/Denver,email,jamie.g219@example.com,referral,,
+L-020,Jamie M.,Marketing Lead,Meadow Design Group,professional services,60,Midwest,America/Chicago,email,jamie.m220@example.com,referral,,
+L-021,Cameron M.,CFO,Westgate Design Group,manufacturing,25,Northeast,America/New_York,email,cameron.m221@example.com,referral,,
+L-022,Sage D.,Office Manager,Brightledger Inc.,hospitality,450,Northeast,America/Denver,email,sage.d222@example.com,referral,,Visited the pricing page twice.
+L-023,Reese E.,Office Manager,Cedar Supply Co.,hospitality,40,Midwest,America/Denver,email,reese.e223@example.com,webinar,,Visited the pricing page twice.
+L-024,Quinn X.,CFO,Copper Design Group,manufacturing,900,Northeast,America/New_York,email,quinn.x224@example.com,webinar,,Downloaded the late-payments guide.
+L-025,Avery A.,CFO,Lakeside Logistics,manufacturing,40,Midwest,America/Denver,email,avery.a225@example.com,list_purchase,,
+L-026,Hayden T.,CFO,Northfield Design Group,construction,240,West,America/New_York,email,hayden.t226@example.com,referral,,Met at a regional trade show.
+L-027,Elliot D.,CFO,Harbor Partners,construction,60,West,America/Los_Angeles,email,elliot.d227@example.com,list_purchase,,Their company was acquired by Quillstack in March.
+L-028,Dakota C.,CFO,Harbor Logistics,hospitality,8,Northeast,America/Denver,email,dakota.c228@example.com,trade_show,,Visited the pricing page twice.
+L-029,Logan B.,Finance Director,Westgate Builders,hospitality,450,West,America/Phoenix,email,logan.b229@example.com,webinar,,Visited the pricing page twice.
+L-030,Casey O.,Owner,Harbor Mechanical,nonprofit,450,Midwest,America/Chicago,email,casey.o230@example.com,trade_show,,Downloaded the late-payments guide.

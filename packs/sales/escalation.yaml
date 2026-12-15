@@ -1,0 +1,11 @@
+triggers:
+  - {id: ESC-NOCONTACT, reason: "opted out or do-not-contact", no_contact: true, when: {field: flags, contains_any: [dnc, cease, attorney]}}
+  - {id: ESC-OPTOUT-WORDS, reason: "opt-out language in notes", no_contact: true, when: {field: notes, contains_any: [unsubscribe, stop emailing, opted out, do not contact, remove me]}}
+  - {id: ESC-COMPETITOR, reason: "lead works at a competitor", when: {field: company, contains_any: [Quillstack, Brightledger]}}
+  - {id: ESC-CUSTOMER, reason: "already a customer; account manager owns the relationship", when: {field: flags, contains_any: [existing_customer]}}
+
+judgment_prompt: >
+  Should a human handle this lead instead of automated first-touch outreach? Escalate if the notes show
+  the person asked not to be emailed in any wording, the company belongs to or was bought by a competitor
+  (Quillstack or Brightledger), they are already a customer, or anything else where a cold email would
+  be wrong. A poor fit alone is not a reason; just low priority.

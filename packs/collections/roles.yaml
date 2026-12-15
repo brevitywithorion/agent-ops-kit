@@ -1,0 +1,53 @@
+title: Collections follow-up
+description: >
+  A fictional agency (Rowan Recovery Services) works a queue of 50 synthetic past-due
+  furniture accounts. The team prioritizes, screens out sensitive accounts, drafts a
+  first-touch email or text, and checks every draft against a demo rulebook based on
+  FDCPA and Regulation F basics. Nothing is sent.
+prompt_fields: [id, name, timezone, channel, creditor, balance, days_past_due, payments_last_6mo, promises_broken, first_contact, flags, notes]
+
+intake:
+  label: Intake / Prioritizer
+  system: You are an intake lead for a small collections team. You explain queue priority in plain words.
+  summary_fields: [balance, days_past_due, payments_last_6mo, promises_broken, channel]
+  score:
+    - {field: balance, divide: 500, cap: 8, weight: 1}
+    - {field: days_past_due, divide: 30, cap: 8, weight: 0.8}
+    - {field: payments_last_6mo, weight: 0.7}
+    - {field: promises_broken, weight: -0.6}
+  mock_reason: "{days_past_due} days past due on {balance_fmt}, {payments_last_6mo} recent payments, {promises_broken} broken promises."
+
+risk:
+  label: Risk Flagger / Escalation
+  system: You are a careful collections supervisor. You decide which accounts a human must handle instead of automated outreach.
+
+drafter:
+  label: Outreach Drafter
+  system: >
+    You write first-touch collection messages for Rowan Recovery Services, a debt collector.
+    You are respectful, plain and short. You never threaten, shame or invent urgency.
+  instructions: >
+    Sign as Rowan Recovery Services. Say clearly that this is a communication from a debt collector.
+    State the balance exactly as it appears in the record. If first_contact is yes, include the sentence
+    "You have the right to dispute this debt; a validation notice with details follows by mail."
+    Offer a way to talk (reply, or call 555-0100 between 8am and 9pm their time). Pick a send time
+    between 09:00 and 19:00 local. For sms keep the body under 480 characters. Do not mention anyone
+    other than the account holder. Do not mention the notes field.
+  mock:
+    subject: "Your {creditor} account"
+    send_at_local: "10:00"
+    body: >
+      Hi {first}, this is Rowan Recovery Services. This is a communication from a debt collector about
+      your {creditor} account, which shows a balance of {balance_fmt}. {validation} If you would like to
+      talk about payment options, reply to this message or call 555-0100 between 8am and 9pm your time.
+      Thank you, Rowan Recovery Services
+    extras:
+      validation:
+        when: {field: first_contact, equals: "yes"}
+        text: "You have the right to dispute this debt; a validation notice with details follows by mail."
+
+checker:
+  label: Compliance Checker
+
+reporter:
+  label: Run Reporter

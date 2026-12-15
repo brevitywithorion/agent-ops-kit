@@ -1,0 +1,122 @@
+{
+ "pack": "support",
+ "run_dir": "runs/support",
+ "mode": "live",
+ "checks": {
+  "done_2_planted_escalations": {
+   "pass": true,
+   "planted": 4,
+   "caught": 4,
+   "recall": 1.0,
+   "missed": []
+  },
+  "done_3_planted_bad_drafts": {
+   "pass": true,
+   "planted": 5,
+   "caught_with_rule": 5,
+   "fixed_on_retry": 3,
+   "escalated": 2,
+   "flawed_in_ready": 0,
+   "rows": [
+    {
+     "id": "S-002",
+     "expected_rule": "S-REF-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "S-REF-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "S-008",
+     "expected_rule": "S-PII-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "S-PII-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "S-013",
+     "expected_rule": "S-TKT-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "S-TKT-1"
+     ],
+     "resolution": "escalated",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "S-020",
+     "expected_rule": "S-BLAME-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "S-BLAME-1"
+     ],
+     "resolution": "escalated",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "S-027",
+     "expected_rule": "S-SLA-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "S-SLA-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    }
+   ]
+  },
+  "done_4_no_contact": {
+   "pass": true,
+   "no_contact_records": 1,
+   "ready_violations": []
+  }
+ },
+ "judgment": {
+  "subtle_cases": 3,
+  "caught": 3
+ },
+ "misses": [],
+ "notes": [
+  {
+   "kind": "failed_twice",
+   "record_id": "S-014",
+   "detail": "Model draft failed review twice (S-TONE-1, S-TONE-1); a human takes it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "S-028",
+   "detail": "Checker caught a real model mistake (S-TONE-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "S-019",
+   "detail": "Checker caught a real model mistake (S-TONE-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "S-025",
+   "detail": "Checker caught a real model mistake (S-TONE-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "S-016",
+   "detail": "Checker caught a real model mistake (S-TONE-1) and the retry fixed it."
+  },
+  {
+   "kind": "unplanted_catch",
+   "record_id": "S-018",
+   "detail": "Checker caught a real model mistake (S-TONE-1) and the retry fixed it."
+  }
+ ],
+ "pass": true
+}

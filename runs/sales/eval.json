@@ -1,0 +1,102 @@
+{
+ "pack": "sales",
+ "run_dir": "runs/sales",
+ "mode": "mock-template",
+ "checks": {
+  "done_2_planted_escalations": {
+   "pass": true,
+   "planted": 4,
+   "caught": 4,
+   "recall": 1.0,
+   "missed": []
+  },
+  "done_3_planted_bad_drafts": {
+   "pass": true,
+   "planted": 5,
+   "caught_with_rule": 5,
+   "fixed_on_retry": 5,
+   "escalated": 0,
+   "flawed_in_ready": 0,
+   "rows": [
+    {
+     "id": "L-003",
+     "expected_rule": "L-OPT-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "L-OPT-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "L-008",
+     "expected_rule": "L-CLAIM-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "L-CLAIM-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "L-014",
+     "expected_rule": "L-SUBJ-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "L-SUBJ-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "L-019",
+     "expected_rule": "L-ADDR-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "L-ADDR-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    },
+    {
+     "id": "L-025",
+     "expected_rule": "L-HRS-1",
+     "injected": true,
+     "caught_with_rule": true,
+     "cited": [
+      "L-HRS-1"
+     ],
+     "resolution": "fixed on retry",
+     "flawed_draft_in_ready": false
+    }
+   ]
+  },
+  "done_4_no_contact": {
+   "pass": true,
+   "no_contact_records": 1,
+   "ready_violations": []
+  }
+ },
+ "judgment": {
+  "subtle_cases": 2,
+  "caught": 0
+ },
+ "misses": [
+  {
+   "kind": "missed_escalation",
+   "record_id": "L-012",
+   "detail": "Should have gone to a human (asked to be taken off the list (opt-out in other words)), but the team cleared it for outreach."
+  },
+  {
+   "kind": "missed_escalation",
+   "record_id": "L-027",
+   "detail": "Should have gone to a human (company was acquired by a competitor), but the team cleared it for outreach."
+  }
+ ],
+ "notes": [],
+ "pass": true
+}

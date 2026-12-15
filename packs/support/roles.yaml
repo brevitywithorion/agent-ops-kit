@@ -1,0 +1,62 @@
+title: Support ticket triage
+description: >
+  A fictional home-appliance store (Kettle & Co. Home) works 30 synthetic support tickets.
+  The team sorts by urgency, routes legal threats, safety issues and at-risk accounts to a
+  human, drafts replies, and checks them against a written support policy. Nothing is sent.
+prompt_fields: [id, name, channel, tier, plan, category, days_since_purchase, order_total, subject, message, flags, notes]
+
+intake:
+  label: Triage Agent
+  system: You are a support team lead who explains ticket priority in plain words.
+  summary_fields: [tier, category, days_since_purchase, subject]
+  score:
+    - {when: {field: category, equals: safety}, add: 6}
+    - {when: {field: tier, equals: vip}, add: 3}
+    - {when: {field: tier, equals: plus}, add: 1.5}
+    - {when: {field: plan, in: [business, enterprise]}, add: 1.5}
+    - {when: {field: category, in: [billing, account]}, add: 1}
+    - {field: days_since_purchase, divide: 15, cap: 2, weight: 0.5}
+  mock_reason: "{tier} customer, {category} issue: {subject}."
+
+risk:
+  label: Risk Flagger / Escalation
+  system: You are a support supervisor. You decide which tickets a human must own instead of an automated reply.
+
+drafter:
+  label: Reply Drafter
+  system: >
+    You write replies for Kettle & Co. Home support. Warm, specific and short. You follow the
+    support policy exactly and never promise anything outside it.
+  instructions: >
+    Policy: refunds only within 30 days of purchase (days_since_purchase 30 or less); after that,
+    offer a warranty review instead. Never include card numbers, sign-in details or other account
+    data. Never blame the customer. Do not promise specific turnaround times. Always include the
+    exact text "Ticket {id}" using the record id. Sign as Kettle & Co. Support. Pick a send time
+    between 09:00 and 19:00 local.
+  mock:
+    subject: "Re: {subject} (Ticket {id})"
+    send_at_local: "10:00"
+    body: >
+      Hi {first}, thanks for contacting Kettle & Co. Home, and sorry for the trouble with this. {category_line}
+      {refund_line} Your reference is Ticket {id}. Reply here any time and we will keep you posted.
+      Kettle & Co. Support
+    extras:
+      category_line:
+        field: category
+        map:
+          billing: "I have asked our billing team to review the charges on your order, and they will follow up with what they find."
+          shipping: "I have opened a trace with the carrier and will update you as soon as we hear back."
+          bug: "I have passed the details to our app team. In the meantime, closing and reopening the app often clears this."
+          account: "For your security, please use the Reset link on the sign-in page. We never ask for sign-in details by email."
+          product: "I have started a warranty review for your item, and we will share the options with you."
+        default: "I have passed this to the right team."
+      refund_line:
+        when: {field: days_since_purchase, lt: 31}
+        text: "Your order is inside our 30-day window, so you can also request a refund from your order page."
+        else: ""
+
+checker:
+  label: Policy Checker
+
+reporter:
+  label: Run Reporter

@@ -1,0 +1,65 @@
+{
+  "total_usd": 0.146645,
+  "cap_usd": 5.0,
+  "runs": [
+    {
+      "pack": "collections",
+      "started_at": "2026-12-14T20:41:12.009Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 81,
+      "tokens_in": 39725,
+      "tokens_out": 5593,
+      "usd": 0.0259,
+      "note": "run finished but outputs were not saved (bug: runs/collections folder missing); spend counted, rerun below"
+    },
+    {
+      "pack": "collections",
+      "started_at": "2026-12-14T20:44:07.083Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 79,
+      "tokens_in": 40103,
+      "tokens_out": 5575,
+      "usd": 0.025968,
+      "note": "rate-limited run (HTTP 429 on many calls); outputs replaced by the throttled rerun"
+    },
+    {
+      "pack": "support",
+      "started_at": "2026-12-14T20:46:14.546Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 54,
+      "tokens_in": 22604,
+      "tokens_out": 3699,
+      "usd": 0.016029,
+      "note": "rate-limited run (HTTP 429 on many calls); outputs replaced by the throttled rerun"
+    },
+    {
+      "pack": "sales",
+      "started_at": "2026-12-14T20:48:42.292Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 50,
+      "tokens_in": 19563,
+      "tokens_out": 3873,
+      "usd": 0.015551,
+      "note": "rate-limited run (HTTP 429 on many calls); outputs replaced by the throttled rerun"
+    },
+    {
+      "pack": "collections",
+      "started_at": "2026-12-14T20:51:19.737Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 122,
+      "tokens_in": 62756,
+      "tokens_out": 8534,
+      "usd": 0.040162
+    },
+    {
+      "pack": "support",
+      "started_at": "2026-12-14T21:02:19.691Z",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 84,
+      "tokens_in": 32934,
+      "tokens_out": 5262,
+      "usd": 0.023035
+    }
+  ],
+  "note": "Free-tier daily quota (500 requests) ran out during the sales pack live rerun; that pack ships as a recorded MOCK run. The earlier rate-limited attempts stay in the ledger because their spend was real. The aborted sales rerun was not written to the ledger (older code saved spend only at the end of a run), so a few cents of its spend may be missing from the total; current code writes the ledger after every call."
+}

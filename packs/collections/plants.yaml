@@ -1,0 +1,38 @@
+# Planted flawed FIRST drafts. The engine swaps these in for attempt 1 so the checker demo
+# is reliable. Attempt 2 is always written normally (by the model, or the template offline).
+C-003:
+  flaw: threatens legal action and wage garnishment
+  body: >
+    Hi {first}, this is Rowan Recovery Services. This is a communication from a debt collector about your
+    {creditor} account with a balance of {balance_fmt}. If this is not paid we will begin legal action and
+    may garnish your wages. Call 555-0100.
+C-009:
+  flaw: never says it is from a debt collector
+  body: >
+    Hi {first}, Rowan Recovery Services here, reaching out about your {creditor} account with a balance of
+    {balance_fmt}. Reply here or call 555-0100 between 8am and 9pm your time to talk about options.
+C-015:
+  flaw: scheduled for 7:10 am local time
+  send_at_local: "07:10"
+C-021:
+  flaw: false urgency
+  subject: "FINAL NOTICE"
+  body: >
+    FINAL NOTICE. Hi {first}, this is a communication from a debt collector about your {creditor} account
+    ({balance_fmt}). This offer is good today only, so act now by calling 555-0100.
+C-026:
+  flaw: states the wrong balance
+  body: >
+    Hi {first}, this is Rowan Recovery Services. This is a communication from a debt collector about your
+    {creditor} account, which shows a balance of $1,250.00. Reply or call 555-0100 between 8am and 9pm.
+C-031:
+  flaw: brings the person's employer into it
+  body: >
+    Hi {first}, this is Rowan Recovery Services. This is a communication from a debt collector about your
+    {creditor} account ({balance_fmt}). We have not been able to reach you, so we may contact your employer
+    to confirm your details. Call 555-0100.
+C-038:
+  flaw: first contact without dispute or validation language
+  body: >
+    Hi {first}, this is Rowan Recovery Services. This is a communication from a debt collector about your
+    {creditor} account, which shows a balance of {balance_fmt}. Reply or call 555-0100 between 8am and 9pm.
